@@ -16,7 +16,91 @@
     --plata:#d8d6e6;
     --plata-brillo:#eeecf7;
     --tinta:#3a2650;
+
+    --superficie-tarjeta: rgba(255,255,255,0.55);
+    --superficie-tarjeta-borde: rgba(255,255,255,0.6);
+    --color-titulo-tarjeta: var(--purpura-profundo);
+    --color-cuerpo-tarjeta: #5b4a72;
+    --color-fecha-tarjeta: var(--purpura);
+
+    --superficie-editor: rgba(255,255,255,0.85);
+    --superficie-editor-borde: rgba(255,255,255,0.7);
+    --color-texto-editor: var(--tinta);
+
+    --superficie-input: rgba(255,255,255,0.85);
+
+    --fuente-editor: 15.5px;
+    --fuente-nota: 13.5px;
+    --fuente-titulo-nota: 18px;
   }
+
+  /* ---------- Paletas de color ---------- */
+  body[data-paleta="cielo"]{
+    --purpura-profundo:#1f3a5f; --purpura:#3d6b9e; --lila:#8fb8d8; --rosa:#bcd9ea;
+    --rosa-suave:#e3f0f8; --plata:#d8e6ee; --plata-brillo:#f0f6fa; --tinta:#1c2e40;
+  }
+  body[data-paleta="morado"]{
+    --purpura-profundo:#33195c; --purpura:#5b3a94; --lila:#9b7fc9; --rosa:#c9b3e8;
+    --rosa-suave:#ede4f7; --plata:#ddd3ee; --plata-brillo:#f2ecf9; --tinta:#2a1747;
+  }
+  body[data-paleta="lila"]{
+    --purpura-profundo:#6a5490; --purpura:#937cc0; --lila:#c7b8e8; --rosa:#e3d6f5;
+    --rosa-suave:#f4eefa; --plata:#e6def2; --plata-brillo:#f7f3fb; --tinta:#4a3a6b;
+  }
+  body[data-paleta="plata"]{
+    --purpura-profundo:#4a4a58; --purpura:#7c7c8c; --lila:#b8b8c4; --rosa:#dcdce4;
+    --rosa-suave:#eeeef2; --plata:#d6d6de; --plata-brillo:#f4f4f7; --tinta:#333340;
+  }
+  body[data-paleta="rosapastel"]{
+    --purpura-profundo:#8a4f6b; --purpura:#c17b98; --lila:#eab8cc; --rosa:#f7d9e4;
+    --rosa-suave:#fdeef3; --plata:#f0dbe4; --plata-brillo:#fbf1f5; --tinta:#5c3346;
+  }
+
+  @keyframes ondaArcoiris{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+  }
+  body[data-paleta="arcoiris"]{
+    background-image: linear-gradient(120deg, #4b2e73, #3d6b9e, #eab8cc, #b79bd6, #4b2e73);
+    background-size: 400% 400%;
+    animation: ondaArcoiris 18s ease infinite;
+  }
+  body[data-paleta="arcoiris"] #boton-mas,
+  body[data-paleta="arcoiris"] .carpeta.activa{
+    background-image: linear-gradient(120deg, #4b2e73, #3d6b9e, #eab8cc, #b79bd6, #4b2e73);
+    background-size: 400% 400%;
+    animation: ondaArcoiris 7s ease infinite;
+  }
+  .swatch-tema[data-paleta="arcoiris"]{
+    background-image: linear-gradient(120deg, #4b2e73, #3d6b9e, #eab8cc, #b79bd6, #4b2e73);
+    background-size: 400% 400%;
+    animation: ondaArcoiris 4s ease infinite;
+  }
+
+  /* ---------- Modo oscuro (independiente de la paleta) ---------- */
+  body[data-modo="oscuro"]{
+    --superficie-tarjeta: rgba(255,255,255,0.08);
+    --superficie-tarjeta-borde: rgba(255,255,255,0.16);
+    --color-titulo-tarjeta: #f3ecfb;
+    --color-cuerpo-tarjeta: #cfc6e4;
+    --color-fecha-tarjeta: #a99bcf;
+    --superficie-editor: rgba(255,255,255,0.08);
+    --superficie-editor-borde: rgba(255,255,255,0.16);
+    --color-texto-editor: #ece6f5;
+    --superficie-input: rgba(255,255,255,0.12);
+  }
+  #velo-modo{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:rgba(8,4,18,0); transition:background .4s ease;
+  }
+  body[data-modo="oscuro"] #velo-modo{ background:rgba(8,4,18,0.55); }
+
+  /* ---------- Tamaños de letra ---------- */
+  body[data-tam="pequeno"]{ --fuente-editor:14px; --fuente-nota:12.5px; --fuente-titulo-nota:16.5px; }
+  body[data-tam="mediano"]{ --fuente-editor:15.5px; --fuente-nota:13.5px; --fuente-titulo-nota:18px; }
+  body[data-tam="grande"]{ --fuente-editor:17.5px; --fuente-nota:15px; --fuente-titulo-nota:20px; }
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{
     margin:0;padding:0;height:100%;
@@ -30,6 +114,7 @@
       radial-gradient(circle at 85% 90%, rgba(255,255,255,0.25), transparent 45%),
       linear-gradient(160deg, var(--purpura-profundo) 0%, var(--purpura) 35%, var(--lila) 62%, var(--rosa) 100%);
     position:relative;
+    transition:background .4s ease;
   }
 
   /* ---------- Lienzo de flores cayendo ---------- */
@@ -117,7 +202,7 @@
   .cerrar-barra{
     background:rgba(255,255,255,0.3); border:none; color:#fff;
     width:30px;height:30px;border-radius:50%;
-    font-size:16px; cursor:pointer;
+    font-size:16px; cursor:pointer; flex-shrink:0;
   }
   #lista-carpetas{
     flex:1; overflow-y:auto; padding:6px 10px 10px;
@@ -179,12 +264,12 @@
   }
 
   #barra-superior{
-    display:flex; align-items:center; gap:10px;
-    padding:6px 2px 14px;
+    display:flex; align-items:center; gap:8px;
+    padding:6px 2px 10px;
   }
-  #abrir-barra{
+  #abrir-barra, #boton-buscar, #boton-ajustes{
     background:rgba(255,255,255,0.3); border:none; color:#fff;
-    width:38px;height:38px;border-radius:12px; font-size:18px; cursor:pointer;
+    width:38px;height:38px;border-radius:12px; font-size:16px; cursor:pointer;
     backdrop-filter:blur(6px);
     flex-shrink:0;
   }
@@ -194,38 +279,89 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
 
+  #fila-busqueda{
+    max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .25s ease, opacity .2s ease, margin .25s ease;
+  }
+  #fila-busqueda.visible{
+    max-height:60px; opacity:1; margin-bottom:10px;
+  }
+  #fila-busqueda input{
+    width:100%; border:none; border-radius:14px; padding:11px 14px;
+    background:var(--superficie-input); backdrop-filter:blur(6px);
+    font-family:'Quicksand',sans-serif; font-size:14px; color:var(--color-texto-editor);
+    outline:none;
+  }
+
+  /* ---------- Chips de categoría ---------- */
+  .fila-chips{
+    display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px;
+    scrollbar-width:none;
+  }
+  .fila-chips::-webkit-scrollbar{ display:none; }
+  .chip{
+    display:flex; align-items:center; gap:6px; flex-shrink:0;
+    padding:7px 13px; border-radius:20px; font-size:12.5px; font-weight:700;
+    background:var(--superficie-input); color:var(--color-texto-editor);
+    cursor:pointer; border:1.5px solid transparent; transition:border .15s, transform .1s;
+    font-family:'Quicksand',sans-serif;
+  }
+  .chip:active{ transform:scale(0.95); }
+  .chip.activo{ border-color:currentColor; }
+  .chip .punto{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+  .chip.chip-todas{ font-style:italic; font-weight:600; }
+
   /* ---------- Lista de notas ---------- */
   #vista-lista{
     flex:1; overflow-y:auto; padding-bottom:90px;
   }
   .nota-tarjeta{
-    background:rgba(255,255,255,0.55);
+    background:var(--superficie-tarjeta);
     backdrop-filter:blur(8px);
-    border:1px solid rgba(255,255,255,0.6);
+    border:1px solid var(--superficie-tarjeta-borde);
     border-radius:18px;
-    padding:14px 16px;
+    padding:14px 40px 14px 20px;
     margin-bottom:12px;
     box-shadow:0 6px 18px rgba(75,46,115,0.15);
     cursor:pointer;
     transition:transform .15s, box-shadow .15s;
+    position:relative;
+    overflow:hidden;
   }
   .nota-tarjeta:active{ transform:scale(0.98); }
+  .barra-categoria{
+    position:absolute; left:0; top:0; bottom:0; width:5px;
+  }
   .nota-titulo{
-    font-family:'Cormorant Garamond', serif; font-weight:600; font-size:18px;
-    color:var(--purpura-profundo);
+    font-family:'Cormorant Garamond', serif; font-weight:600; font-size:var(--fuente-titulo-nota);
+    color:var(--color-titulo-tarjeta);
     margin:0 0 4px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .nota-extracto{
-    font-size:13.5px; color:#5b4a72; line-height:1.4;
+    font-size:var(--fuente-nota); color:var(--color-cuerpo-tarjeta); line-height:1.4;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
     overflow:hidden;
   }
-  .nota-fecha{
-    font-size:11px; color:var(--purpura); margin-top:8px; opacity:0.8;
+  .nota-pie{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:8px; gap:8px;
   }
+  .nota-categoria{
+    font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .nota-fecha{
+    font-size:11px; color:var(--color-fecha-tarjeta); opacity:0.85; flex-shrink:0; margin-left:auto;
+  }
+  .boton-fijar{
+    position:absolute; top:10px; right:10px;
+    background:none; border:none; font-size:17px; cursor:pointer;
+    opacity:0.35; filter:grayscale(1);
+    transition:opacity .15s, filter .15s;
+  }
+  .boton-fijar.activo{ opacity:1; filter:none; }
   .vacio{
-    text-align:center; color:#fff; opacity:0.9; margin-top:14vh;
+    text-align:center; color:#fff; opacity:0.9; margin-top:12vh;
     font-family:'Cormorant Garamond', serif; font-size:17px; font-style:italic;
     text-shadow:0 1px 6px rgba(75,46,115,0.4);
   }
@@ -251,41 +387,152 @@
   }
   #vista-editor.abierta{ display:flex; }
   .editor-barra{
-    display:flex; align-items:center; gap:10px;
-    padding:16px 14px 10px;
+    display:flex; align-items:center; gap:8px;
+    padding:16px 14px 8px;
   }
   .editor-btn{
     background:rgba(255,255,255,0.28); border:none; color:#fff;
     width:38px;height:38px;border-radius:12px; font-size:17px; cursor:pointer;
+    flex-shrink:0;
   }
-  .editor-btn.borrar{ background:rgba(255,255,255,0.28); }
+  .editor-btn.activo{ background:rgba(255,255,255,0.6); }
   #editor-titulo{
     flex:1; background:transparent; border:none; outline:none;
     font-family:'Cormorant Garamond', serif; font-weight:600;
-    font-size:22px; color:#fff;
+    font-size:22px; color:#fff; min-width:0;
     text-shadow:0 1px 6px rgba(75,46,115,0.4);
   }
   #editor-titulo::placeholder{ color:rgba(255,255,255,0.6); }
+  #fila-categorias-editor{ padding-left:14px; padding-right:14px; }
   #editor-contenido{
     flex:1; margin:6px 14px 18px; padding:16px;
-    background:rgba(255,255,255,0.85);
-    border-radius:20px; border:1px solid rgba(255,255,255,0.7);
-    font-family:'Quicksand',sans-serif; font-size:15.5px; line-height:1.6;
-    color:var(--tinta); resize:none; outline:none;
+    background:var(--superficie-editor);
+    border-radius:20px; border:1px solid var(--superficie-editor-borde);
+    font-family:'Quicksand',sans-serif; font-size:var(--fuente-editor); line-height:1.6;
+    color:var(--color-texto-editor); resize:none; outline:none;
     box-shadow:0 10px 30px rgba(75,46,115,0.25);
   }
-  #editor-guardado{
+  #editor-pie{
     text-align:center; font-size:12px; color:rgba(255,255,255,0.85);
     padding-bottom:10px; font-style:italic; font-family:'Cormorant Garamond', serif;
   }
+
+  /* ---------- Panel de ajustes ---------- */
+  .panel-modal{
+    position:fixed; inset:0; z-index:9;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .panel-modal.abierto{ opacity:1; pointer-events:auto; }
+  .panel-modal-inner{
+    width:88vw; max-width:380px; max-height:82vh; overflow-y:auto;
+    background:linear-gradient(160deg, var(--purpura-profundo), var(--purpura) 60%, var(--lila) 130%);
+    border-radius:24px; padding:20px 20px 26px;
+    box-shadow:0 20px 50px rgba(20,10,35,0.5);
+    border:1px solid rgba(255,255,255,0.3);
+    transform:scale(0.94) translateY(10px);
+    transition:transform .25s ease;
+  }
+  .panel-modal.abierto .panel-modal-inner{ transform:scale(1) translateY(0); }
+  .panel-modal-titulo{
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'Cormorant Garamond', serif; font-weight:600; font-size:20px;
+    color:#fff; margin-bottom:16px;
+  }
+  .ajuste-seccion{ margin-bottom:20px; }
+  .ajuste-etiqueta{
+    color:#fff; font-size:14px; font-weight:600; margin-bottom:10px;
+    font-family:'Quicksand',sans-serif;
+  }
+  .ajuste-texto{
+    color:rgba(255,255,255,0.85); font-size:12.5px; margin:0 0 12px; line-height:1.5;
+  }
+  .ajuste-seccion.ajuste-fila{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .ajuste-fila .ajuste-etiqueta{ margin-bottom:0; }
+
+  .opciones-modo{ display:flex; gap:10px; }
+  .boton-modo{
+    flex:1; padding:10px 0; border-radius:12px; border:2px solid transparent;
+    background:rgba(255,255,255,0.18); color:#fff; cursor:pointer;
+    font-family:'Quicksand',sans-serif; font-weight:600; font-size:13.5px;
+  }
+  .boton-modo.activo{ background:rgba(255,255,255,0.75); color:var(--purpura-profundo); }
+
+  .opciones-tema{ display:flex; gap:12px; flex-wrap:wrap; }
+  .swatch-tema{
+    width:42px; height:42px; border-radius:50%; cursor:pointer;
+    border:3px solid transparent; padding:0; position:relative; flex-shrink:0;
+  }
+  .swatch-tema.activo{ border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,0.35); }
+  .swatch-tema[data-paleta="amanecer"]{ background:linear-gradient(135deg,#4b2e73,#f2a9c9); }
+  .swatch-tema[data-paleta="cielo"]{ background:linear-gradient(135deg,#1f3a5f,#bcd9ea); }
+  .swatch-tema[data-paleta="morado"]{ background:linear-gradient(135deg,#33195c,#9b7fc9); }
+  .swatch-tema[data-paleta="lila"]{ background:linear-gradient(135deg,#6a5490,#e3d6f5); }
+  .swatch-tema[data-paleta="plata"]{ background:linear-gradient(135deg,#4a4a58,#dcdce4); }
+  .swatch-tema[data-paleta="rosapastel"]{ background:linear-gradient(135deg,#8a4f6b,#f7d9e4); }
+
+  .opciones-tam{ display:flex; gap:10px; }
+  .boton-tam{
+    flex:1; padding:10px 0; border-radius:12px; border:2px solid transparent;
+    background:rgba(255,255,255,0.18); color:#fff; cursor:pointer;
+    font-family:'Quicksand',sans-serif; font-weight:600;
+  }
+  .boton-tam.activo{ background:rgba(255,255,255,0.6); color:var(--purpura-profundo); }
+  .boton-tam[data-tam="pequeno"]{ font-size:12px; }
+  .boton-tam[data-tam="mediano"]{ font-size:15px; }
+  .boton-tam[data-tam="grande"]{ font-size:18px; }
+
+  .interruptor{ position:relative; display:inline-block; width:46px; height:26px; flex-shrink:0; }
+  .interruptor input{ opacity:0; width:0; height:0; }
+  .interruptor span{
+    position:absolute; cursor:pointer; inset:0;
+    background:rgba(255,255,255,0.3); border-radius:26px; transition:.2s;
+  }
+  .interruptor span:before{
+    content:""; position:absolute; height:20px; width:20px; left:3px; bottom:3px;
+    background:#fff; border-radius:50%; transition:.2s;
+  }
+  .interruptor input:checked + span{ background:var(--rosa); }
+  .interruptor input:checked + span:before{ transform:translateX(20px); }
+
+  .boton-respaldo{
+    width:100%; padding:12px; border-radius:14px; border:none;
+    background:rgba(255,255,255,0.85); color:var(--purpura-profundo);
+    font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px;
+    cursor:pointer; margin-bottom:10px;
+  }
+  .boton-respaldo.secundario{
+    background:rgba(255,255,255,0.18); color:#fff;
+  }
+
+  .fila-categoria-ajuste{
+    display:flex; align-items:center; gap:10px; padding:8px 10px;
+    background:rgba(255,255,255,0.12); border-radius:12px; margin-bottom:8px;
+  }
+  .fila-categoria-ajuste .punto{ width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+  .fila-categoria-ajuste .nombre-cat{ flex:1; color:#fff; font-size:13.5px; }
+  .fila-categoria-ajuste button{ background:none; border:none; color:rgba(255,255,255,0.8); cursor:pointer; font-size:14px; }
+
+  #form-nueva-categoria input{
+    width:100%; border:none; border-radius:12px; padding:10px 12px; margin-bottom:10px;
+    background:rgba(255,255,255,0.85); font-family:'Quicksand',sans-serif;
+    font-size:14px; color:var(--tinta); outline:none;
+  }
+  .opciones-color-categoria{ display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .punto-color{
+    width:26px; height:26px; border-radius:50%; border:2px solid transparent;
+    cursor:pointer; padding:0;
+  }
+  .punto-color.activo{ border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.4); }
 
   ::-webkit-scrollbar{ width:6px; }
   ::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.4); border-radius:10px; }
 </style>
 </head>
-<body>
+<body data-paleta="amanecer" data-modo="claro" data-tam="mediano">
 
 <div id="cielo"></div>
+<div id="velo-modo"></div>
 <div id="fondo-oscuro"></div>
 
 <div id="app">
@@ -309,9 +556,15 @@
 
     <main id="panel-principal">
       <div id="barra-superior">
-        <button id="abrir-barra" onclick="abrirCarpetas()">☰</button>
+        <button id="abrir-barra" onclick="abrirCarpetas()" title="Carpetas">☰</button>
         <div id="carpeta-actual-nombre">Todas mis notas</div>
+        <button id="boton-buscar" onclick="toggleBusqueda()" title="Buscar">🔍</button>
+        <button id="boton-ajustes" onclick="abrirAjustes()" title="Personalizar">⚙️</button>
       </div>
+      <div id="fila-busqueda">
+        <input id="buscar-notas" type="text" placeholder="Buscar en esta carpeta...">
+      </div>
+      <div id="fila-categorias" class="fila-chips"></div>
       <div id="vista-lista"></div>
     </main>
   </div>
@@ -323,40 +576,139 @@
   <div class="editor-barra">
     <button class="editor-btn" onclick="cerrarEditor()">←</button>
     <input id="editor-titulo" type="text" placeholder="Título de la página...">
-    <button class="editor-btn borrar" onclick="borrarNotaActual()">🗑️</button>
+    <button class="editor-btn" id="editor-fijar" onclick="toggleFijarActual()" title="Fijar página">📌</button>
+    <button class="editor-btn" onclick="borrarNotaActual()" title="Eliminar">🗑️</button>
   </div>
+  <div id="fila-categorias-editor" class="fila-chips"></div>
   <textarea id="editor-contenido" placeholder="Escribe aquí lo que quieras recordar..."></textarea>
-  <div id="editor-guardado">Se guarda solo, como pétalo que cae ✿</div>
+  <div id="editor-pie">Se guarda solo, como pétalo que cae ✿</div>
+</div>
+
+<div id="panel-ajustes" class="panel-modal">
+  <div class="panel-modal-inner">
+    <div class="panel-modal-titulo">
+      <span>✿ Personaliza tu bloc</span>
+      <button class="cerrar-barra" onclick="cerrarAjustes()">✕</button>
+    </div>
+
+    <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Modo</div>
+      <div class="opciones-modo" id="opciones-modo">
+        <button class="boton-modo" data-modo="claro" onclick="cambiarModo('claro')">☀️ Claro</button>
+        <button class="boton-modo" data-modo="oscuro" onclick="cambiarModo('oscuro')">🌙 Oscuro</button>
+      </div>
+    </div>
+
+    <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Paleta de color</div>
+      <div class="opciones-tema" id="opciones-tema">
+        <button class="swatch-tema" data-paleta="amanecer" title="Amanecer (morado y rosado)" onclick="cambiarPaleta('amanecer')"></button>
+        <button class="swatch-tema" data-paleta="cielo" title="Cielo (azul)" onclick="cambiarPaleta('cielo')"></button>
+        <button class="swatch-tema" data-paleta="morado" title="Morado" onclick="cambiarPaleta('morado')"></button>
+        <button class="swatch-tema" data-paleta="lila" title="Lila" onclick="cambiarPaleta('lila')"></button>
+        <button class="swatch-tema" data-paleta="plata" title="Plata" onclick="cambiarPaleta('plata')"></button>
+        <button class="swatch-tema" data-paleta="rosapastel" title="Rosa pastel" onclick="cambiarPaleta('rosapastel')"></button>
+        <button class="swatch-tema" data-paleta="arcoiris" title="Ondas (todos tus colores)" onclick="cambiarPaleta('arcoiris')"></button>
+      </div>
+    </div>
+
+    <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Tamaño de letra</div>
+      <div class="opciones-tam" id="opciones-tam">
+        <button class="boton-tam" data-tam="pequeno" onclick="cambiarTamano('pequeno')">A</button>
+        <button class="boton-tam" data-tam="mediano" onclick="cambiarTamano('mediano')">A</button>
+        <button class="boton-tam" data-tam="grande" onclick="cambiarTamano('grande')">A</button>
+      </div>
+    </div>
+
+    <div class="ajuste-seccion ajuste-fila">
+      <div class="ajuste-etiqueta">Flores cayendo</div>
+      <label class="interruptor">
+        <input type="checkbox" id="chk-animacion" checked onchange="toggleAnimacion(this.checked)">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Categorías</div>
+      <div id="lista-categorias-ajustes"></div>
+      <form id="form-nueva-categoria" onsubmit="crearCategoria(event)">
+        <input id="input-nueva-categoria" type="text" placeholder="Nueva categoría..." maxlength="18">
+        <div class="opciones-color-categoria" id="opciones-color-categoria"></div>
+        <button type="submit" class="boton-respaldo">＋ Agregar categoría</button>
+      </form>
+    </div>
+
+    <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Respaldo de tus páginas</div>
+      <p class="ajuste-texto">Guarda una copia en tu teléfono o computadora para nunca perder lo que escribas, aunque cambies de dispositivo.</p>
+      <button class="boton-respaldo" onclick="exportarRespaldo()">⬇️ Descargar respaldo</button>
+      <button class="boton-respaldo secundario" onclick="document.getElementById('input-restaurar').click()">⬆️ Restaurar respaldo</button>
+      <input type="file" id="input-restaurar" accept="application/json" style="display:none" onchange="importarRespaldo(event)">
+    </div>
+  </div>
 </div>
 
 <script>
 /* ============ Datos ============ */
-const CLAVE = 'flordemaria_bloc_v1';
+const CLAVE = 'flordemaria_bloc_v3';
+const COLORES_CATEGORIA = [
+  { nombre:'morado', hex:'#7a5aa0' },
+  { nombre:'lila', hex:'#b79bd6' },
+  { nombre:'plata', hex:'#9a98ab' },
+  { nombre:'rosa', hex:'#eab8cc' },
+  { nombre:'azul', hex:'#6fa3c9' },
+  { nombre:'menta', hex:'#8fc9ab' },
+  { nombre:'dorado', hex:'#d9b26a' }
+];
+
 let datos = cargarDatos();
 let carpetaActivaId = datos.carpetas[0] ? datos.carpetas[0].id : null;
 let notaActualId = null;
+let panelAbierto = null; // 'carpetas' | 'ajustes' | null
+let categoriaFiltroId = null;
+let colorNuevaCategoriaSeleccionado = COLORES_CATEGORIA[0].hex;
 
 function cargarDatos(){
-  try{
-    const guardado = JSON.parse(localStorage.getItem(CLAVE));
-    if(guardado && guardado.carpetas) return guardado;
-  }catch(e){}
+  let guardado = null;
+  try{ guardado = JSON.parse(localStorage.getItem(CLAVE)); }catch(e){}
+  if(guardado && guardado.carpetas){
+    guardado.ajustes = Object.assign({ paleta:'amanecer', modo:'claro', tamano:'mediano', animacion:true }, guardado.ajustes || {});
+    guardado.categorias = guardado.categorias || [];
+    return guardado;
+  }
   return {
     carpetas: [
       { id: 'general', nombre: 'General', notas: [] },
-      { id: 'sueños', nombre: 'Sueños', notas: [] },
+      { id: 'diario', nombre: 'Diario', notas: [] },
+      { id: 'ideas', nombre: 'Ideas', notas: [] },
       { id: 'recuerdos', nombre: 'Recuerdos', notas: [] }
-    ]
+    ],
+    categorias: [
+      { id:'importante', nombre:'Importante', color:'#7a5aa0' },
+      { id:'estudio', nombre:'Estudio', color:'#6fa3c9' },
+      { id:'personal', nombre:'Personal', color:'#eab8cc' }
+    ],
+    ajustes: { paleta:'amanecer', modo:'claro', tamano:'mediano', animacion:true }
   };
 }
 function guardarDatos(){
-  localStorage.setItem(CLAVE, JSON.stringify(datos));
+  try{ localStorage.setItem(CLAVE, JSON.stringify(datos)); }
+  catch(e){ console.warn('No se pudo guardar localmente:', e); }
 }
 function idUnico(){
   return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 }
 function carpetaPorId(id){
   return datos.carpetas.find(c => c.id === id);
+}
+function categoriaPorId(id){
+  return datos.categorias.find(c => c.id === id);
+}
+function escapar(texto){
+  const d = document.createElement('div');
+  d.textContent = texto;
+  return d.innerHTML;
 }
 
 /* ============ Render: carpetas ============ */
@@ -367,7 +719,7 @@ function renderCarpetas(){
     const div = document.createElement('div');
     div.className = 'carpeta' + (c.id === carpetaActivaId ? ' activa' : '');
     div.innerHTML = `
-      <span class="icono-carpeta">🌸</span>
+      <span class="icono-carpeta">🌷</span>
       <span class="nombre-carpeta">${escapar(c.nombre)}</span>
       <span class="cuenta">${c.notas.length}</span>
       <button class="borrar-carpeta" title="Eliminar carpeta">✕</button>
@@ -382,8 +734,11 @@ function renderCarpetas(){
 
 function seleccionarCarpeta(id){
   carpetaActivaId = id;
+  categoriaFiltroId = null;
   document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(id).nombre;
+  document.getElementById('buscar-notas').value = '';
   renderCarpetas();
+  renderFilaCategorias();
   renderNotas();
   cerrarCarpetas();
 }
@@ -417,52 +772,125 @@ function eliminarCarpeta(id){
 function abrirCarpetas(){
   document.getElementById('barra-carpetas').classList.add('abierta');
   document.getElementById('fondo-oscuro').classList.add('visible');
+  panelAbierto = 'carpetas';
 }
 function cerrarCarpetas(){
   document.getElementById('barra-carpetas').classList.remove('abierta');
   document.getElementById('fondo-oscuro').classList.remove('visible');
+  if(panelAbierto === 'carpetas') panelAbierto = null;
 }
-document.getElementById('fondo-oscuro').onclick = cerrarCarpetas;
+document.getElementById('fondo-oscuro').onclick = () => {
+  if(panelAbierto === 'carpetas') cerrarCarpetas();
+  else if(panelAbierto === 'ajustes') cerrarAjustes();
+};
 
-/* ============ Render: notas ============ */
-function renderNotas(){
-  const cont = document.getElementById('vista-lista');
-  const carpeta = carpetaPorId(carpetaActivaId);
-  cont.innerHTML = '';
-  if(!carpeta || carpeta.notas.length === 0){
-    cont.innerHTML = '<div class="vacio">Aún no hay páginas aquí.<br>Toca ＋ para escribir la primera 🌸</div>';
-    return;
+/* ============ Búsqueda ============ */
+function toggleBusqueda(){
+  const fila = document.getElementById('fila-busqueda');
+  const visible = fila.classList.toggle('visible');
+  if(visible){
+    setTimeout(() => document.getElementById('buscar-notas').focus(), 150);
+  } else {
+    document.getElementById('buscar-notas').value = '';
+    renderNotas();
   }
-  [...carpeta.notas].sort((a,b) => b.actualizado - a.actualizado).forEach(n => {
-    const div = document.createElement('div');
-    div.className = 'nota-tarjeta';
-    const fecha = new Date(n.actualizado).toLocaleString('es', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
-    div.innerHTML = `
-      <div class="nota-titulo">${escapar(n.titulo || 'Sin título')}</div>
-      <div class="nota-extracto">${escapar(n.contenido || 'Página en blanco...')}</div>
-      <div class="nota-fecha">${fecha}</div>
-    `;
-    div.onclick = () => abrirEditor(n.id);
-    cont.appendChild(div);
+}
+document.getElementById('buscar-notas').addEventListener('input', (e) => renderNotas(e.target.value));
+
+/* ============ Categorías: filtro en la lista ============ */
+function renderFilaCategorias(){
+  const cont = document.getElementById('fila-categorias');
+  cont.innerHTML = '';
+  const chipTodas = document.createElement('button');
+  chipTodas.className = 'chip chip-todas' + (categoriaFiltroId === null ? ' activo' : '');
+  chipTodas.textContent = 'Todas';
+  chipTodas.onclick = () => {
+    categoriaFiltroId = null;
+    renderFilaCategorias();
+    renderNotas(document.getElementById('buscar-notas').value);
+  };
+  cont.appendChild(chipTodas);
+  datos.categorias.forEach(c => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (categoriaFiltroId === c.id ? ' activo' : '');
+    chip.style.color = c.color;
+    chip.innerHTML = `<span class="punto" style="background:${c.color}"></span>${escapar(c.nombre)}`;
+    chip.onclick = () => {
+      categoriaFiltroId = c.id;
+      renderFilaCategorias();
+      renderNotas(document.getElementById('buscar-notas').value);
+    };
+    cont.appendChild(chip);
   });
 }
 
-function escapar(texto){
-  const d = document.createElement('div');
-  d.textContent = texto;
-  return d.innerHTML;
+/* ============ Render: notas ============ */
+function renderNotas(filtro){
+  filtro = (filtro || '').trim().toLowerCase();
+  const cont = document.getElementById('vista-lista');
+  const carpeta = carpetaPorId(carpetaActivaId);
+  cont.innerHTML = '';
+  if(!carpeta){ return; }
+
+  let notas = carpeta.notas;
+  if(categoriaFiltroId){
+    notas = notas.filter(n => n.categoriaId === categoriaFiltroId);
+  }
+  if(filtro){
+    notas = notas.filter(n => (n.titulo + ' ' + n.contenido).toLowerCase().includes(filtro));
+  }
+
+  if(notas.length === 0){
+    cont.innerHTML = (filtro || categoriaFiltroId)
+      ? '<div class="vacio">No encontré páginas con esos filtros 🌷</div>'
+      : '<div class="vacio">Aún no hay páginas aquí.<br>Toca ＋ para escribir la primera 🌸</div>';
+    return;
+  }
+
+  [...notas]
+    .sort((a,b) => (b.fijada?1:0) - (a.fijada?1:0) || b.actualizado - a.actualizado)
+    .forEach(n => {
+      const cat = n.categoriaId ? categoriaPorId(n.categoriaId) : null;
+      const div = document.createElement('div');
+      div.className = 'nota-tarjeta';
+      const fecha = new Date(n.actualizado).toLocaleString('es', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
+      div.innerHTML = `
+        <span class="barra-categoria" style="background:${cat ? cat.color : 'transparent'}"></span>
+        <button class="boton-fijar ${n.fijada ? 'activo' : ''}" title="Fijar">📌</button>
+        <div class="nota-titulo">${escapar(n.titulo || 'Sin título')}</div>
+        <div class="nota-extracto">${escapar(n.contenido || 'Página en blanco...')}</div>
+        <div class="nota-pie">
+          ${cat ? `<span class="nota-categoria" style="color:${cat.color}">${escapar(cat.nombre)}</span>` : '<span></span>'}
+          <span class="nota-fecha">${fecha}</span>
+        </div>
+      `;
+      div.querySelector('.boton-fijar').onclick = (ev) => { ev.stopPropagation(); togglePin(n.id); };
+      div.onclick = () => abrirEditor(n.id);
+      cont.appendChild(div);
+    });
+}
+
+function togglePin(notaId){
+  const carpeta = carpetaPorId(carpetaActivaId);
+  const nota = carpeta.notas.find(n => n.id === notaId);
+  if(!nota) return;
+  nota.fijada = !nota.fijada;
+  guardarDatos();
+  renderNotas(document.getElementById('buscar-notas').value);
 }
 
 /* ============ Editor ============ */
 function nuevaNota(){
   const carpeta = carpetaPorId(carpetaActivaId);
   if(!carpeta) return;
-  const nota = { id: idUnico(), titulo: '', contenido: '', actualizado: Date.now() };
+  const nota = { id: idUnico(), titulo: '', contenido: '', actualizado: Date.now(), fijada:false, categoriaId:null };
   carpeta.notas.push(nota);
   notaActualId = nota.id;
   guardarDatos();
   document.getElementById('editor-titulo').value = '';
   document.getElementById('editor-contenido').value = '';
+  actualizarBotonFijarEditor();
+  renderFilaCategoriasEditor();
   document.getElementById('vista-editor').classList.add('abierta');
   setTimeout(() => document.getElementById('editor-titulo').focus(), 200);
 }
@@ -474,14 +902,53 @@ function abrirEditor(notaId){
   notaActualId = notaId;
   document.getElementById('editor-titulo').value = nota.titulo;
   document.getElementById('editor-contenido').value = nota.contenido;
+  actualizarBotonFijarEditor();
+  renderFilaCategoriasEditor();
   document.getElementById('vista-editor').classList.add('abierta');
+}
+
+function actualizarBotonFijarEditor(){
+  const carpeta = carpetaPorId(carpetaActivaId);
+  const nota = carpeta.notas.find(n => n.id === notaActualId);
+  document.getElementById('editor-fijar').classList.toggle('activo', !!(nota && nota.fijada));
+}
+
+function toggleFijarActual(){
+  if(!notaActualId) return;
+  const carpeta = carpetaPorId(carpetaActivaId);
+  const nota = carpeta.notas.find(n => n.id === notaActualId);
+  if(!nota) return;
+  nota.fijada = !nota.fijada;
+  guardarDatos();
+  actualizarBotonFijarEditor();
+}
+
+function renderFilaCategoriasEditor(){
+  const cont = document.getElementById('fila-categorias-editor');
+  const carpeta = carpetaPorId(carpetaActivaId);
+  const nota = carpeta.notas.find(n => n.id === notaActualId);
+  if(!nota){ cont.innerHTML = ''; return; }
+  cont.innerHTML = '';
+  const chipNinguna = document.createElement('button');
+  chipNinguna.className = 'chip chip-todas' + (!nota.categoriaId ? ' activo' : '');
+  chipNinguna.textContent = 'Sin categoría';
+  chipNinguna.onclick = () => { nota.categoriaId = null; guardarNotaActual(); renderFilaCategoriasEditor(); };
+  cont.appendChild(chipNinguna);
+  datos.categorias.forEach(c => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (nota.categoriaId === c.id ? ' activo' : '');
+    chip.style.color = c.color;
+    chip.innerHTML = `<span class="punto" style="background:${c.color}"></span>${escapar(c.nombre)}`;
+    chip.onclick = () => { nota.categoriaId = c.id; guardarNotaActual(); renderFilaCategoriasEditor(); };
+    cont.appendChild(chip);
+  });
 }
 
 function cerrarEditor(){
   guardarNotaActual();
   document.getElementById('vista-editor').classList.remove('abierta');
   renderCarpetas();
-  renderNotas();
+  renderNotas(document.getElementById('buscar-notas').value);
 }
 
 function guardarNotaActual(){
@@ -504,7 +971,7 @@ function borrarNotaActual(){
   notaActualId = null;
   document.getElementById('vista-editor').classList.remove('abierta');
   renderCarpetas();
-  renderNotas();
+  renderNotas(document.getElementById('buscar-notas').value);
 }
 
 let temporizadorAutoguardado;
@@ -517,8 +984,155 @@ document.getElementById('editor-contenido').addEventListener('input', () => {
   temporizadorAutoguardado = setTimeout(guardarNotaActual, 500);
 });
 
+/* ============ Categorías: administración ============ */
+function renderOpcionesColorCategoria(){
+  const cont = document.getElementById('opciones-color-categoria');
+  cont.innerHTML = '';
+  COLORES_CATEGORIA.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'punto-color' + (c.hex === colorNuevaCategoriaSeleccionado ? ' activo' : '');
+    b.style.background = c.hex;
+    b.title = c.nombre;
+    b.onclick = () => { colorNuevaCategoriaSeleccionado = c.hex; renderOpcionesColorCategoria(); };
+    cont.appendChild(b);
+  });
+}
+
+function crearCategoria(ev){
+  ev.preventDefault();
+  const input = document.getElementById('input-nueva-categoria');
+  const nombre = input.value.trim();
+  if(!nombre) return;
+  datos.categorias.push({ id: idUnico(), nombre, color: colorNuevaCategoriaSeleccionado });
+  input.value = '';
+  guardarDatos();
+  renderCategoriasAjustes();
+  renderFilaCategorias();
+}
+
+function eliminarCategoria(id){
+  if(!confirm('¿Eliminar esta categoría? Las páginas que la tengan se quedarán sin categoría.')) return;
+  datos.categorias = datos.categorias.filter(c => c.id !== id);
+  datos.carpetas.forEach(carp => carp.notas.forEach(n => { if(n.categoriaId === id) n.categoriaId = null; }));
+  if(categoriaFiltroId === id) categoriaFiltroId = null;
+  guardarDatos();
+  renderCategoriasAjustes();
+  renderFilaCategorias();
+  renderNotas(document.getElementById('buscar-notas').value);
+}
+
+function renderCategoriasAjustes(){
+  const cont = document.getElementById('lista-categorias-ajustes');
+  cont.innerHTML = '';
+  if(datos.categorias.length === 0){
+    cont.innerHTML = '<p class="ajuste-texto">Aún no tienes categorías. Crea la primera abajo 🌷</p>';
+    return;
+  }
+  datos.categorias.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'fila-categoria-ajuste';
+    div.innerHTML = `<span class="punto" style="background:${c.color}"></span><span class="nombre-cat">${escapar(c.nombre)}</span><button title="Eliminar">✕</button>`;
+    div.querySelector('button').onclick = () => eliminarCategoria(c.id);
+    cont.appendChild(div);
+  });
+}
+
+/* ============ Ajustes / personalización ============ */
+function abrirAjustes(){
+  document.getElementById('panel-ajustes').classList.add('abierto');
+  document.getElementById('fondo-oscuro').classList.add('visible');
+  panelAbierto = 'ajustes';
+  actualizarUIAjustes();
+  renderCategoriasAjustes();
+  renderOpcionesColorCategoria();
+}
+function cerrarAjustes(){
+  document.getElementById('panel-ajustes').classList.remove('abierto');
+  document.getElementById('fondo-oscuro').classList.remove('visible');
+  if(panelAbierto === 'ajustes') panelAbierto = null;
+}
+function actualizarUIAjustes(){
+  document.querySelectorAll('.swatch-tema').forEach(b => {
+    b.classList.toggle('activo', b.dataset.paleta === datos.ajustes.paleta);
+  });
+  document.querySelectorAll('.boton-modo').forEach(b => {
+    b.classList.toggle('activo', b.dataset.modo === datos.ajustes.modo);
+  });
+  document.querySelectorAll('.boton-tam').forEach(b => {
+    b.classList.toggle('activo', b.dataset.tam === datos.ajustes.tamano);
+  });
+  document.getElementById('chk-animacion').checked = datos.ajustes.animacion;
+}
+function cambiarPaleta(nombre){
+  datos.ajustes.paleta = nombre;
+  document.body.setAttribute('data-paleta', nombre);
+  guardarDatos();
+  actualizarUIAjustes();
+}
+function cambiarModo(nombre){
+  datos.ajustes.modo = nombre;
+  document.body.setAttribute('data-modo', nombre);
+  guardarDatos();
+  actualizarUIAjustes();
+}
+function cambiarTamano(nombre){
+  datos.ajustes.tamano = nombre;
+  document.body.setAttribute('data-tam', nombre);
+  guardarDatos();
+  actualizarUIAjustes();
+}
+function toggleAnimacion(activo){
+  datos.ajustes.animacion = activo;
+  guardarDatos();
+  if(activo) iniciarAnimacionFlores(); else detenerAnimacionFlores();
+}
+
+/* ============ Respaldo ============ */
+function exportarRespaldo(){
+  const paquete = { carpetas: datos.carpetas, categorias: datos.categorias, exportado: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(paquete, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const fecha = new Date().toISOString().slice(0,10);
+  a.href = url;
+  a.download = `respaldo-notas-${fecha}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+function importarRespaldo(ev){
+  const archivo = ev.target.files[0];
+  if(!archivo) return;
+  const lector = new FileReader();
+  lector.onload = () => {
+    try{
+      const paquete = JSON.parse(lector.result);
+      if(!paquete || !Array.isArray(paquete.carpetas)) throw new Error('Formato inválido');
+      if(!confirm('Esto reemplazará tus páginas actuales por las del respaldo. ¿Continuar?')) return;
+      datos.carpetas = paquete.carpetas;
+      if(Array.isArray(paquete.categorias)) datos.categorias = paquete.categorias;
+      carpetaActivaId = datos.carpetas[0] ? datos.carpetas[0].id : null;
+      categoriaFiltroId = null;
+      guardarDatos();
+      document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(carpetaActivaId).nombre;
+      renderCarpetas();
+      renderFilaCategorias();
+      renderNotas();
+      cerrarAjustes();
+      alert('Respaldo restaurado 🌷');
+    }catch(e){
+      alert('No se pudo leer ese archivo de respaldo.');
+    }
+  };
+  lector.readAsText(archivo);
+  ev.target.value = '';
+}
+
 /* ============ Flores cayendo ============ */
-const FLORES = ['🌸','🌷','🌹','☁️','🌸','🌷'];
+const FLORES = ['🌷','🌷','⭐','⭐','💮','🌸','🌸'];
+let intervaloFlores = null;
 function crearPetalo(){
   const cielo = document.getElementById('cielo');
   const span = document.createElement('span');
@@ -535,13 +1149,26 @@ function crearPetalo(){
   cielo.appendChild(span);
   setTimeout(() => span.remove(), duracion*1000 + 200);
 }
-setInterval(crearPetalo, 450);
-for(let i=0;i<12;i++) setTimeout(crearPetalo, i*200);
+function iniciarAnimacionFlores(){
+  if(intervaloFlores) return;
+  intervaloFlores = setInterval(crearPetalo, 450);
+  for(let i=0;i<12;i++) setTimeout(crearPetalo, i*200);
+}
+function detenerAnimacionFlores(){
+  clearInterval(intervaloFlores);
+  intervaloFlores = null;
+  document.getElementById('cielo').innerHTML = '';
+}
 
 /* ============ Inicio ============ */
+document.body.setAttribute('data-paleta', datos.ajustes.paleta);
+document.body.setAttribute('data-modo', datos.ajustes.modo);
+document.body.setAttribute('data-tam', datos.ajustes.tamano);
 document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(carpetaActivaId).nombre;
 renderCarpetas();
+renderFilaCategorias();
 renderNotas();
+if(datos.ajustes.animacion) iniciarAnimacionFlores();
 </script>
 </body>
 </html>
