@@ -2,8 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Flor de Maria Huillca ccasa</title>
+
+<meta name="theme-color" content="#4b2e73">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%92%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237a5aa0'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle'%3E%F0%9F%90%92%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +40,9 @@
     --fuente-editor: 15.5px;
     --fuente-nota: 13.5px;
     --fuente-titulo-nota: 18px;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   /* ---------- Paletas de color ---------- */
@@ -72,13 +83,8 @@
     background-size: 400% 400%;
     animation: ondaArcoiris 7s ease infinite;
   }
-  .swatch-tema[data-paleta="arcoiris"]{
-    background-image: linear-gradient(120deg, #4b2e73, #3d6b9e, #eab8cc, #b79bd6, #4b2e73);
-    background-size: 400% 400%;
-    animation: ondaArcoiris 4s ease infinite;
-  }
 
-  /* ---------- Modo oscuro (independiente de la paleta) ---------- */
+  /* Modo oscuro */
   body[data-modo="oscuro"]{
     --superficie-tarjeta: rgba(255,255,255,0.08);
     --superficie-tarjeta-borde: rgba(255,255,255,0.16);
@@ -92,11 +98,11 @@
   }
   #velo-modo{
     position:fixed; inset:0; z-index:1; pointer-events:none;
-    background:rgba(8,4,18,0); transition:background .4s ease;
+    background:rgba(8,4,18,0); transition:background .3s ease;
   }
   body[data-modo="oscuro"] #velo-modo{ background:rgba(8,4,18,0.55); }
 
-  /* ---------- Tamaños de letra ---------- */
+  /* Tamaños de letra */
   body[data-tam="pequeno"]{ --fuente-editor:14px; --fuente-nota:12.5px; --fuente-titulo-nota:16.5px; }
   body[data-tam="mediano"]{ --fuente-editor:15.5px; --fuente-nota:13.5px; --fuente-titulo-nota:18px; }
   body[data-tam="grande"]{ --fuente-editor:17.5px; --fuente-nota:15px; --fuente-titulo-nota:20px; }
@@ -114,190 +120,146 @@
       radial-gradient(circle at 85% 90%, rgba(255,255,255,0.25), transparent 45%),
       linear-gradient(160deg, var(--purpura-profundo) 0%, var(--purpura) 35%, var(--lila) 62%, var(--rosa) 100%);
     position:relative;
-    transition:background .4s ease;
+    transition:background .3s ease;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
   }
 
-  /* ---------- Lienzo de flores cayendo ---------- */
-  #cielo{
-    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
-  }
+  /* Lienzo de flores cayendo */
+  #cielo{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
   .petalo{
-    position:absolute; top:-60px; will-change:transform, opacity;
-    filter:drop-shadow(0 2px 6px rgba(75,46,115,0.25));
+    position:absolute; top:-40px; will-change:transform, opacity;
+    filter:drop-shadow(0 2px 4px rgba(75,46,115,0.2));
     animation-name:caer, balancear;
     animation-timing-function:linear, ease-in-out;
     animation-iteration-count:infinite, infinite;
   }
   @keyframes caer{
-    from{ transform:translateY(-8vh) rotate(0deg); }
-    to{ transform:translateY(112vh) rotate(360deg); }
+    from{ transform:translate3d(0, -5vh, 0) rotate(0deg); }
+    to{ transform:translate3d(0, 105vh, 0) rotate(360deg); }
   }
   @keyframes balancear{
     0%,100%{ margin-left:0px; }
-    50%{ margin-left:40px; }
+    50%{ margin-left:30px; }
+  }
+  .petalo.monito{ animation-name:caerMonito, balancear; }
+  @keyframes caerMonito{
+    from{ transform:translate3d(0, -5vh, 0) rotate(-12deg); }
+    50%{ transform:translate3d(0, 50vh, 0) rotate(10deg); }
+    to{ transform:translate3d(0, 105vh, 0) rotate(-8deg); }
   }
 
-  /* ---------- Estructura principal ---------- */
-  #app{
-    position:relative; z-index:2;
-    height:100%; display:flex; flex-direction:column;
-  }
-
-  header{
-    padding:22px 18px 14px;
-    text-align:center;
-    flex-shrink:0;
-  }
+  /* Estructura principal */
+  #app{ position:relative; z-index:2; height:100%; display:flex; flex-direction:column; }
+  header{ padding:calc(22px + var(--safe-top)) 18px 14px; text-align:center; flex-shrink:0; }
   .titulo{
-    font-family:'Dancing Script', cursive;
-    font-weight:700;
-    font-size:clamp(28px, 8vw, 42px);
-    color:#fff;
-    text-shadow:0 2px 10px rgba(75,46,115,0.55);
-    margin:0;
-    line-height:1.1;
+    font-family:'Dancing Script', cursive; font-weight:700;
+    font-size:clamp(28px, 8vw, 42px); color:#fff;
+    text-shadow:0 2px 10px rgba(75,46,115,0.55); margin:0; line-height:1.1;
   }
   .subtitulo{
-    font-family:'Cormorant Garamond', serif;
-    font-style:italic;
-    font-weight:500;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    font-size:clamp(12px, 3.2vw, 15px);
-    color:var(--plata-brillo);
-    margin:4px 0 0;
-    text-shadow:0 1px 6px rgba(75,46,115,0.5);
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:500;
+    letter-spacing:3px; text-transform:uppercase; font-size:clamp(12px, 3.2vw, 15px);
+    color:var(--plata-brillo); margin:4px 0 0; text-shadow:0 1px 6px rgba(75,46,115,0.5);
   }
 
-  #cuerpo{
-    flex:1; min-height:0;
-    display:flex;
-    position:relative;
-  }
+  #cuerpo{ flex:1; min-height:0; display:flex; position:relative; }
 
-  /* ---------- Barra lateral de carpetas ---------- */
+  /* Barra lateral de carpetas */
   #barra-carpetas{
-    width:78vw; max-width:300px;
-    background:rgba(255,255,255,0.16);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
+    width:78vw; max-width:300px; background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-right:1px solid rgba(255,255,255,0.35);
-    display:flex; flex-direction:column;
-    position:absolute; inset:0 auto 0 0;
-    transform:translateX(-105%);
-    transition:transform .32s cubic-bezier(.4,0,.2,1);
-    z-index:5;
-    box-shadow:8px 0 30px rgba(75,46,115,0.25);
+    display:flex; flex-direction:column; position:absolute; inset:0 auto 0 0;
+    transform:translate3d(-105%,0,0); transition:transform .28s cubic-bezier(.4,0,.2,1);
+    z-index:5; will-change:transform; box-shadow:8px 0 30px rgba(75,46,115,0.25);
+    padding-top:var(--safe-top); padding-bottom:var(--safe-bottom);
   }
-  #barra-carpetas.abierta{ transform:translateX(0); }
-
+  #barra-carpetas.abierta{ transform:translate3d(0,0,0); }
   .barra-titulo{
-    padding:16px 16px 8px;
-    font-family:'Cormorant Garamond', serif;
-    font-weight:600;
-    font-size:19px;
-    color:#fff;
+    padding:16px 16px 8px; font-family:'Cormorant Garamond', serif;
+    font-weight:600; font-size:19px; color:#fff;
     display:flex; align-items:center; justify-content:space-between;
   }
   .cerrar-barra{
     background:rgba(255,255,255,0.3); border:none; color:#fff;
-    width:30px;height:30px;border-radius:50%;
-    font-size:16px; cursor:pointer; flex-shrink:0;
+    width:30px;height:30px;border-radius:50%; font-size:16px; cursor:pointer; flex-shrink:0;
   }
-  #lista-carpetas{
-    flex:1; overflow-y:auto; padding:6px 10px 10px;
-  }
+  #lista-carpetas{ flex:1; overflow-y:auto; padding:6px 10px 10px; }
   .carpeta{
-    display:flex; align-items:center; gap:10px;
-    padding:11px 12px; margin-bottom:6px;
-    border-radius:14px;
-    background:rgba(255,255,255,0.14);
-    color:#fff;
-    cursor:pointer;
-    transition:background .2s, transform .15s;
-    font-size:15px;
-    position:relative;
+    display:flex; align-items:center; gap:8px; padding:11px 12px; margin-bottom:6px;
+    border-radius:14px; background:rgba(255,255,255,0.14); color:#fff; cursor:pointer;
+    transition:background .2s, transform .15s; font-size:15px; position:relative;
   }
   .carpeta:active{ transform:scale(0.97); }
   .carpeta.activa{
     background:linear-gradient(120deg, var(--rosa), var(--lila));
-    box-shadow:0 4px 14px rgba(75,46,115,0.35);
-    font-weight:600;
+    box-shadow:0 4px 14px rgba(75,46,115,0.35); font-weight:600;
   }
   .carpeta .icono-carpeta{ font-size:18px; }
-  .carpeta .nombre-carpeta{
-    flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .carpeta .cuenta{
-    font-size:11px; background:rgba(255,255,255,0.3);
-    border-radius:10px; padding:2px 7px;
-  }
-  .carpeta .borrar-carpeta{
-    background:none;border:none;color:rgba(255,255,255,0.85);
-    font-size:15px; padding:2px 4px; cursor:pointer; opacity:0.85;
-  }
+  .carpeta .nombre-carpeta{ flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .carpeta .cuenta{ font-size:11px; background:rgba(255,255,255,0.3); border-radius:10px; padding:2px 7px; }
+  .carpeta .icono-accion{ background:none;border:none;color:rgba(255,255,255,0.85); font-size:14px; padding:3px 5px; cursor:pointer; opacity:0.85; }
 
-  .nueva-carpeta-form{
-    padding:10px 14px 16px; display:flex; gap:8px;
-    border-top:1px solid rgba(255,255,255,0.3);
-  }
+  .nueva-carpeta-form{ padding:10px 14px 16px; display:flex; gap:8px; border-top:1px solid rgba(255,255,255,0.3); }
   .nueva-carpeta-form input{
     flex:1; border:none; border-radius:12px; padding:10px 12px;
-    background:rgba(255,255,255,0.85); font-family:'Quicksand',sans-serif;
-    font-size:14px; color:var(--tinta);
+    background:rgba(255,255,255,0.85); font-family:'Quicksand',sans-serif; font-size:14px; color:var(--tinta);
   }
-  .nueva-carpeta-form button{
-    background:var(--purpura-profundo); color:#fff; border:none;
-    border-radius:12px; padding:0 14px; font-size:18px; cursor:pointer;
-  }
+  .nueva-carpeta-form button{ background:var(--purpura-profundo); color:#fff; border:none; border-radius:12px; padding:0 14px; font-size:18px; cursor:pointer; }
 
-  #fondo-oscuro{
-    position:fixed; inset:0; background:rgba(30,15,45,0.4);
-    z-index:4; opacity:0; pointer-events:none; transition:opacity .3s;
-  }
+  #fondo-oscuro{ position:fixed; inset:0; background:rgba(30,15,45,0.4); z-index:4; opacity:0; pointer-events:none; transition:opacity .25s; }
   #fondo-oscuro.visible{ opacity:1; pointer-events:auto; }
 
-  /* ---------- Panel principal ---------- */
-  #panel-principal{
-    flex:1; display:flex; flex-direction:column; min-width:0;
-    padding:0 14px 14px;
-  }
-
-  #barra-superior{
-    display:flex; align-items:center; gap:8px;
-    padding:6px 2px 10px;
-  }
-  #abrir-barra, #boton-buscar, #boton-ajustes{
+  /* Panel principal */
+  #panel-principal{ flex:1; display:flex; flex-direction:column; min-width:0; padding:0 14px 14px; }
+  #barra-superior{ display:flex; align-items:center; gap:7px; padding:6px 2px 10px; }
+  #abrir-barra, #boton-buscar, #boton-ajustes, #boton-cartas, #boton-papelera, #boton-recordatorio, #boton-orden{
     background:rgba(255,255,255,0.3); border:none; color:#fff;
-    width:38px;height:38px;border-radius:12px; font-size:16px; cursor:pointer;
-    backdrop-filter:blur(6px);
-    flex-shrink:0;
+    width:36px;height:36px;border-radius:12px; font-size:15px; cursor:pointer;
+    backdrop-filter:blur(6px); flex-shrink:0;
+  }
+  #boton-orden.activo{ background:rgba(255,255,255,0.75); color:var(--purpura-profundo); }
+  #boton-recordatorio{ background:linear-gradient(135deg, var(--rosa), var(--purpura)); animation:latidoBoton 2.6s ease-in-out infinite; }
+  @keyframes latidoBoton{
+    0%,100%{ transform:scale(1); }
+    15%{ transform:scale(1.14); }
+    30%{ transform:scale(1); }
+    45%{ transform:scale(1.1); }
+    60%{ transform:scale(1); }
   }
   #carpeta-actual-nombre{
     color:#fff; font-family:'Cormorant Garamond', serif; font-weight:600;
-    font-size:19px; flex:1; text-shadow:0 1px 6px rgba(75,46,115,0.4);
+    font-size:18px; flex:1; text-shadow:0 1px 6px rgba(75,46,115,0.4);
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
 
-  #fila-busqueda{
-    max-height:0; overflow:hidden; opacity:0;
-    transition:max-height .25s ease, opacity .2s ease, margin .25s ease;
+  /* Banner de respaldo */
+  #banner-respaldo{
+    display:none; align-items:center; gap:10px; background:rgba(255,255,255,0.85);
+    border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:12.5px;
+    color:var(--tinta); box-shadow:0 4px 14px rgba(75,46,115,0.18);
   }
-  #fila-busqueda.visible{
-    max-height:60px; opacity:1; margin-bottom:10px;
-  }
+  #banner-respaldo.visible{ display:flex; }
+  #banner-respaldo span.icono{ font-size:18px; flex-shrink:0; }
+  #banner-respaldo .texto-banner{ flex:1; line-height:1.35; }
+  #banner-respaldo button{ border:none; border-radius:10px; padding:7px 10px; font-size:11.5px; font-weight:700; cursor:pointer; }
+  #banner-respaldo .btn-respaldar{ background:var(--purpura-profundo); color:#fff; }
+  #banner-respaldo .btn-cerrar-banner{ background:transparent; color:var(--tinta); opacity:0.6; padding:6px; }
+
+  #fila-busqueda{ max-height:0; overflow:hidden; opacity:0; transition:max-height .25s ease, opacity .2s ease, margin .25s ease; }
+  #fila-busqueda.visible{ max-height:96px; opacity:1; margin-bottom:10px; }
   #fila-busqueda input{
     width:100%; border:none; border-radius:14px; padding:11px 14px;
     background:var(--superficie-input); backdrop-filter:blur(6px);
-    font-family:'Quicksand',sans-serif; font-size:14px; color:var(--color-texto-editor);
-    outline:none;
+    font-family:'Quicksand',sans-serif; font-size:14px; color:var(--color-texto-editor); outline:none;
   }
+  .fila-busqueda-opcion{ display:flex; align-items:center; gap:7px; margin-top:8px; font-size:12.5px; color:#fff; text-shadow:0 1px 4px rgba(75,46,115,0.4); }
+  .fila-busqueda-opcion input{ width:auto; }
 
-  /* ---------- Chips de categoría ---------- */
-  .fila-chips{
-    display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px;
-    scrollbar-width:none;
-  }
+  /* Chips de categoría */
+  .fila-chips{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; }
   .fila-chips::-webkit-scrollbar{ display:none; }
   .chip{
     display:flex; align-items:center; gap:6px; flex-shrink:0;
@@ -311,158 +273,121 @@
   .chip .punto{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }
   .chip.chip-todas{ font-style:italic; font-weight:600; }
 
-  /* ---------- Lista de notas ---------- */
-  #vista-lista{
-    flex:1; overflow-y:auto; padding-bottom:90px;
-  }
+  /* Lista de notas */
+  #vista-lista{ flex:1; overflow-y:auto; padding-bottom:calc(90px + var(--safe-bottom)); -webkit-overflow-scrolling:touch; }
+  .etiqueta-carpeta-origen{ font-size:10.5px; font-weight:700; opacity:0.75; text-transform:uppercase; letter-spacing:0.5px; }
   .nota-tarjeta{
-    background:var(--superficie-tarjeta);
-    backdrop-filter:blur(8px);
-    border:1px solid var(--superficie-tarjeta-borde);
-    border-radius:18px;
-    padding:14px 40px 14px 20px;
-    margin-bottom:12px;
-    box-shadow:0 6px 18px rgba(75,46,115,0.15);
-    cursor:pointer;
-    transition:transform .15s, box-shadow .15s;
-    position:relative;
-    overflow:hidden;
+    background:var(--superficie-tarjeta); backdrop-filter:blur(6px);
+    border:1px solid var(--superficie-tarjeta-borde); border-radius:18px;
+    padding:14px 40px 14px 20px; margin-bottom:12px;
+    box-shadow:0 6px 18px rgba(75,46,115,0.12); cursor:pointer;
+    transition:transform .12s, box-shadow .12s; position:relative; overflow:hidden; will-change:transform;
+    animation:aparecerTarjeta .32s ease both;
   }
   .nota-tarjeta:active{ transform:scale(0.98); }
-  .barra-categoria{
-    position:absolute; left:0; top:0; bottom:0; width:5px;
+  .nota-tarjeta:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(75,46,115,0.18); }
+  @keyframes aparecerTarjeta{
+    from{ opacity:0; transform:translate3d(0,10px,0); }
+    to{ opacity:1; transform:translate3d(0,0,0); }
   }
+  .barra-categoria{ position:absolute; left:0; top:0; bottom:0; width:5px; }
   .nota-titulo{
     font-family:'Cormorant Garamond', serif; font-weight:600; font-size:var(--fuente-titulo-nota);
-    color:var(--color-titulo-tarjeta);
-    margin:0 0 4px;
+    color:var(--color-titulo-tarjeta); margin:0 0 4px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .nota-extracto{
     font-size:var(--fuente-nota); color:var(--color-cuerpo-tarjeta); line-height:1.4;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
-    overflow:hidden;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
   }
-  .nota-pie{
-    display:flex; align-items:center; justify-content:space-between;
-    margin-top:8px; gap:8px;
-  }
-  .nota-categoria{
-    font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  }
-  .nota-fecha{
-    font-size:11px; color:var(--color-fecha-tarjeta); opacity:0.85; flex-shrink:0; margin-left:auto;
-  }
+  .nota-pie{ display:flex; align-items:center; justify-content:space-between; margin-top:8px; gap:8px; flex-wrap:wrap; }
+  .nota-categoria{ font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nota-fecha{ font-size:11px; color:var(--color-fecha-tarjeta); opacity:0.85; flex-shrink:0; margin-left:auto; }
   .boton-fijar{
-    position:absolute; top:10px; right:10px;
-    background:none; border:none; font-size:17px; cursor:pointer;
-    opacity:0.35; filter:grayscale(1);
-    transition:opacity .15s, filter .15s;
+    position:absolute; top:10px; right:10px; background:none; border:none; font-size:17px; cursor:pointer;
+    opacity:0.35; filter:grayscale(1); transition:opacity .15s, filter .15s; padding:6px;
   }
   .boton-fijar.activo{ opacity:1; filter:none; }
   .vacio{
     text-align:center; color:#fff; opacity:0.9; margin-top:12vh;
     font-family:'Cormorant Garamond', serif; font-size:17px; font-style:italic;
-    text-shadow:0 1px 6px rgba(75,46,115,0.4);
+    text-shadow:0 1px 6px rgba(75,46,115,0.4); padding:0 24px;
   }
 
-  /* ---------- Botón flotante + ---------- */
+  /* Botón flotante + */
   #boton-mas{
-    position:fixed; right:22px; bottom:26px; z-index:6;
+    position:fixed; right:22px; bottom:calc(26px + var(--safe-bottom)); z-index:6;
     width:60px; height:60px; border-radius:50%;
     border:2px solid rgba(255,255,255,0.7);
     background:linear-gradient(135deg, var(--rosa), var(--purpura));
     color:#fff; font-size:30px; line-height:1;
-    box-shadow:0 8px 24px rgba(75,46,115,0.45);
-    cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(75,46,115,0.45); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:transform .12s;
   }
   #boton-mas:active{ transform:scale(0.92); }
 
-  /* ---------- Editor de nota ---------- */
+  /* Editor de nota */
   #vista-editor{
     position:fixed; inset:0; z-index:8;
     background:linear-gradient(160deg, var(--purpura-profundo), var(--purpura) 45%, var(--lila) 100%);
     display:none; flex-direction:column;
+    padding-top:var(--safe-top); padding-bottom:var(--safe-bottom);
   }
   #vista-editor.abierta{ display:flex; }
-  .editor-barra{
-    display:flex; align-items:center; gap:8px;
-    padding:16px 14px 8px;
-  }
+  .editor-barra{ display:flex; align-items:center; gap:7px; padding:16px 14px 8px; flex-wrap:wrap; }
   .editor-btn{
     background:rgba(255,255,255,0.28); border:none; color:#fff;
-    width:38px;height:38px;border-radius:12px; font-size:17px; cursor:pointer;
-    flex-shrink:0;
+    width:36px;height:36px;border-radius:12px; font-size:16px; cursor:pointer; flex-shrink:0;
   }
   .editor-btn.activo{ background:rgba(255,255,255,0.6); }
   #editor-titulo{
     flex:1; background:transparent; border:none; outline:none;
     font-family:'Cormorant Garamond', serif; font-weight:600;
-    font-size:22px; color:#fff; min-width:0;
-    text-shadow:0 1px 6px rgba(75,46,115,0.4);
+    font-size:22px; color:#fff; min-width:0; text-shadow:0 1px 6px rgba(75,46,115,0.4);
   }
   #editor-titulo::placeholder{ color:rgba(255,255,255,0.6); }
   #fila-categorias-editor{ padding-left:14px; padding-right:14px; }
   #editor-contenido{
-    flex:1; margin:6px 14px 18px; padding:16px;
-    background:var(--superficie-editor);
-    border-radius:20px; border:1px solid var(--superficie-editor-borde);
+    flex:1; margin:6px 14px 4px; padding:16px;
+    background:var(--superficie-editor); border-radius:20px; border:1px solid var(--superficie-editor-borde);
     font-family:'Quicksand',sans-serif; font-size:var(--fuente-editor); line-height:1.6;
-    color:var(--color-texto-editor); resize:none; outline:none;
-    box-shadow:0 10px 30px rgba(75,46,115,0.25);
+    color:var(--color-texto-editor); resize:none; outline:none; box-shadow:0 10px 30px rgba(75,46,115,0.25);
   }
   #editor-pie{
-    text-align:center; font-size:12px; color:rgba(255,255,255,0.85);
-    padding-bottom:10px; font-style:italic; font-family:'Cormorant Garamond', serif;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:2px 20px 12px; font-size:11.5px; color:rgba(255,255,255,0.85);
+    font-family:'Cormorant Garamond', serif;
   }
+  #indicador-guardado{ font-style:italic; }
+  #contador-palabras{ font-style:italic; opacity:0.85; white-space:nowrap; }
 
-  /* ---------- Panel de ajustes ---------- */
+  /* Panel de ajustes */
   .panel-modal{
-    position:fixed; inset:0; z-index:9;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; pointer-events:none; transition:opacity .25s ease;
+    position:fixed; inset:0; z-index:9; display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
   }
   .panel-modal.abierto{ opacity:1; pointer-events:auto; }
   .panel-modal-inner{
     width:88vw; max-width:380px; max-height:82vh; overflow-y:auto;
     background:linear-gradient(160deg, var(--purpura-profundo), var(--purpura) 60%, var(--lila) 130%);
-    border-radius:24px; padding:20px 20px 26px;
-    box-shadow:0 20px 50px rgba(20,10,35,0.5);
-    border:1px solid rgba(255,255,255,0.3);
-    transform:scale(0.94) translateY(10px);
-    transition:transform .25s ease;
+    border-radius:24px; padding:20px 20px 26px; box-shadow:0 20px 50px rgba(20,10,35,0.5);
+    border:1px solid rgba(255,255,255,0.3); transform:translate3d(0, 10px, 0) scale(0.95);
+    transition:transform .2s ease; will-change:transform;
   }
-  .panel-modal.abierto .panel-modal-inner{ transform:scale(1) translateY(0); }
-  .panel-modal-titulo{
-    display:flex; align-items:center; justify-content:space-between;
-    font-family:'Cormorant Garamond', serif; font-weight:600; font-size:20px;
-    color:#fff; margin-bottom:16px;
-  }
+  .panel-modal.abierto .panel-modal-inner{ transform:translate3d(0,0,0) scale(1); }
+  .panel-modal-titulo{ display:flex; align-items:center; justify-content:space-between; font-family:'Cormorant Garamond', serif; font-weight:600; font-size:20px; color:#fff; margin-bottom:16px; }
   .ajuste-seccion{ margin-bottom:20px; }
-  .ajuste-etiqueta{
-    color:#fff; font-size:14px; font-weight:600; margin-bottom:10px;
-    font-family:'Quicksand',sans-serif;
-  }
-  .ajuste-texto{
-    color:rgba(255,255,255,0.85); font-size:12.5px; margin:0 0 12px; line-height:1.5;
-  }
-  .ajuste-seccion.ajuste-fila{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .ajuste-etiqueta{ color:#fff; font-size:14px; font-weight:600; margin-bottom:10px; font-family:'Quicksand',sans-serif; }
+  .ajuste-texto{ color:rgba(255,255,255,0.85); font-size:12.5px; margin:0 0 12px; line-height:1.5; }
+  .ajuste-seccion.ajuste-fila{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:10px; }
   .ajuste-fila .ajuste-etiqueta{ margin-bottom:0; }
 
   .opciones-modo{ display:flex; gap:10px; }
-  .boton-modo{
-    flex:1; padding:10px 0; border-radius:12px; border:2px solid transparent;
-    background:rgba(255,255,255,0.18); color:#fff; cursor:pointer;
-    font-family:'Quicksand',sans-serif; font-weight:600; font-size:13.5px;
-  }
+  .boton-modo{ flex:1; padding:10px 0; border-radius:12px; border:2px solid transparent; background:rgba(255,255,255,0.18); color:#fff; cursor:pointer; font-family:'Quicksand',sans-serif; font-weight:600; font-size:13.5px; }
   .boton-modo.activo{ background:rgba(255,255,255,0.75); color:var(--purpura-profundo); }
 
-  .opciones-tema{ display:flex; gap:12px; flex-wrap:wrap; }
-  .swatch-tema{
-    width:42px; height:42px; border-radius:50%; cursor:pointer;
-    border:3px solid transparent; padding:0; position:relative; flex-shrink:0;
-  }
+  .opciones-tema{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .swatch-tema{ width:42px; height:42px; border-radius:50%; cursor:pointer; border:3px solid transparent; padding:0; position:relative; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
   .swatch-tema.activo{ border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,0.35); }
   .swatch-tema[data-paleta="amanecer"]{ background:linear-gradient(135deg,#4b2e73,#f2a9c9); }
   .swatch-tema[data-paleta="cielo"]{ background:linear-gradient(135deg,#1f3a5f,#bcd9ea); }
@@ -471,59 +396,100 @@
   .swatch-tema[data-paleta="plata"]{ background:linear-gradient(135deg,#4a4a58,#dcdce4); }
   .swatch-tema[data-paleta="rosapastel"]{ background:linear-gradient(135deg,#8a4f6b,#f7d9e4); }
 
+  .swatch-custom-container{ position:relative; width:42px; height:42px; }
+  .swatch-custom-input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; z-index:2; }
+  .swatch-custom-btn{ width:100%; height:100%; border-radius:50%; border:2px solid rgba(255,255,255,0.6); background:rgba(255,255,255,0.25); color:#fff; font-size:18px; display:flex; align-items:center; justify-content:center; }
+
   .opciones-tam{ display:flex; gap:10px; }
-  .boton-tam{
-    flex:1; padding:10px 0; border-radius:12px; border:2px solid transparent;
-    background:rgba(255,255,255,0.18); color:#fff; cursor:pointer;
-    font-family:'Quicksand',sans-serif; font-weight:600;
-  }
+  .boton-tam{ flex:1; padding:10px 0; border-radius:12px; border:2px solid transparent; background:rgba(255,255,255,0.18); color:#fff; cursor:pointer; font-family:'Quicksand',sans-serif; font-weight:600; }
   .boton-tam.activo{ background:rgba(255,255,255,0.6); color:var(--purpura-profundo); }
-  .boton-tam[data-tam="pequeno"]{ font-size:12px; }
-  .boton-tam[data-tam="mediano"]{ font-size:15px; }
-  .boton-tam[data-tam="grande"]{ font-size:18px; }
 
   .interruptor{ position:relative; display:inline-block; width:46px; height:26px; flex-shrink:0; }
   .interruptor input{ opacity:0; width:0; height:0; }
-  .interruptor span{
-    position:absolute; cursor:pointer; inset:0;
-    background:rgba(255,255,255,0.3); border-radius:26px; transition:.2s;
-  }
-  .interruptor span:before{
-    content:""; position:absolute; height:20px; width:20px; left:3px; bottom:3px;
-    background:#fff; border-radius:50%; transition:.2s;
-  }
+  .interruptor span{ position:absolute; cursor:pointer; inset:0; background:rgba(255,255,255,0.3); border-radius:26px; transition:.2s; }
+  .interruptor span:before{ content:""; position:absolute; height:20px; width:20px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.2s; }
   .interruptor input:checked + span{ background:var(--rosa); }
   .interruptor input:checked + span:before{ transform:translateX(20px); }
 
-  .boton-respaldo{
-    width:100%; padding:12px; border-radius:14px; border:none;
-    background:rgba(255,255,255,0.85); color:var(--purpura-profundo);
-    font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px;
-    cursor:pointer; margin-bottom:10px;
-  }
-  .boton-respaldo.secundario{
-    background:rgba(255,255,255,0.18); color:#fff;
-  }
+  .boton-respaldo{ width:100%; padding:12px; border-radius:14px; border:none; background:rgba(255,255,255,0.85); color:var(--purpura-profundo); font-family:'Quicksand',sans-serif; font-weight:600; font-size:14px; cursor:pointer; margin-bottom:10px; }
+  .boton-respaldo.secundario{ background:rgba(255,255,255,0.18); color:#fff; }
 
-  .fila-categoria-ajuste{
-    display:flex; align-items:center; gap:10px; padding:8px 10px;
-    background:rgba(255,255,255,0.12); border-radius:12px; margin-bottom:8px;
-  }
+  .fila-categoria-ajuste{ display:flex; align-items:center; gap:10px; padding:8px 10px; background:rgba(255,255,255,0.12); border-radius:12px; margin-bottom:8px; }
   .fila-categoria-ajuste .punto{ width:12px; height:12px; border-radius:50%; flex-shrink:0; }
   .fila-categoria-ajuste .nombre-cat{ flex:1; color:#fff; font-size:13.5px; }
-  .fila-categoria-ajuste button{ background:none; border:none; color:rgba(255,255,255,0.8); cursor:pointer; font-size:14px; }
+  .fila-categoria-ajuste button{ background:none; border:none; color:rgba(255,255,255,0.8); cursor:pointer; font-size:14px; padding:4px 6px; }
 
-  #form-nueva-categoria input{
-    width:100%; border:none; border-radius:12px; padding:10px 12px; margin-bottom:10px;
-    background:rgba(255,255,255,0.85); font-family:'Quicksand',sans-serif;
-    font-size:14px; color:var(--tinta); outline:none;
-  }
+  #form-nueva-categoria input{ width:100%; border:none; border-radius:12px; padding:10px 12px; margin-bottom:10px; background:rgba(255,255,255,0.85); font-family:'Quicksand',sans-serif; font-size:14px; color:var(--tinta); outline:none; }
   .opciones-color-categoria{ display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-  .punto-color{
-    width:26px; height:26px; border-radius:50%; border:2px solid transparent;
-    cursor:pointer; padding:0;
-  }
+  .punto-color{ width:26px; height:26px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; }
   .punto-color.activo{ border-color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,0.4); }
+
+  /* Modales de Plantillas, Cartas y Papelera */
+  .modal-plantillas, .modal-cartas {
+    position: fixed; inset: 0; z-index: 10;
+    background: rgba(30,15,45,0.6); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-plantillas.abierto, .modal-cartas.abierto { display: flex; }
+  .tarjeta-modal {
+    width: 88vw; max-width: 360px; max-height: 78vh; overflow-y:auto;
+    background: rgba(255,255,255,0.97);
+    border-radius: 20px; padding: 18px; color: var(--tinta);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .item-plantilla, .item-carta {
+    padding: 12px; margin-top: 8px; border-radius: 12px;
+    background: rgba(122, 90, 160, 0.1); cursor: pointer;
+    border: 1px solid rgba(122, 90, 160, 0.2); font-weight: 600;
+  }
+  .item-carta.bloqueada { opacity: 0.65; cursor: not-allowed; filter: grayscale(0.6); }
+
+  /* Modal "Para ti" */
+  .tarjeta-amor{
+    background: linear-gradient(170deg, #fff 0%, var(--rosa-suave) 100%) !important;
+  }
+  .amor-encabezado{ text-align:center; margin:4px 0 14px; }
+  .amor-encabezado .emoji-monito{ font-size:34px; display:block; margin-bottom:2px; }
+  .amor-titulo{ font-family:'Dancing Script', cursive; font-weight:700; font-size:26px; color:var(--purpura-profundo); margin:0; }
+  .amor-subtitulo{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:13.5px; color:var(--purpura); margin:2px 0 0; }
+  .lista-amor{ list-style:none; margin:0 0 16px; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .lista-amor li{
+    display:flex; align-items:flex-start; gap:9px; font-size:13.5px; line-height:1.45;
+    background:rgba(122,90,160,0.07); border-radius:12px; padding:9px 11px; color:var(--tinta);
+  }
+  .lista-amor li .punto-amor{ flex-shrink:0; font-size:15px; }
+  .amor-parrafo{ font-size:13.5px; line-height:1.6; color:var(--tinta); margin:0 0 12px; }
+  .amor-firma{
+    font-family:'Dancing Script', cursive; font-weight:700; font-size:20px;
+    color:var(--purpura-profundo); text-align:right; margin:16px 0 0;
+  }
+  .amor-divisor{ text-align:center; opacity:0.5; margin:14px 0; letter-spacing:6px; }
+  .item-papelera{ padding:12px; margin-top:8px; border-radius:12px; background:rgba(122,90,160,0.08); border:1px solid rgba(122,90,160,0.18); }
+  .item-papelera .fila-papelera{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .item-papelera .titulo-papelera{ font-weight:600; font-size:14px; }
+  .item-papelera .meta-papelera{ font-size:11px; opacity:0.65; margin-top:2px; }
+  .item-papelera .acciones-papelera{ display:flex; gap:6px; flex-shrink:0; }
+  .item-papelera button{ border:none; border-radius:8px; padding:6px 9px; font-size:11.5px; font-weight:700; cursor:pointer; }
+  .btn-restaurar{ background:var(--purpura-profundo); color:#fff; }
+  .btn-eliminar-def{ background:rgba(210,70,90,0.15); color:#a5324a; }
+
+  /* Pantalla de bloqueo con PIN */
+  #pantalla-bloqueo{
+    position:fixed; inset:0; z-index:20; display:none; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; text-align:center; padding:24px;
+    background:linear-gradient(160deg, var(--purpura-profundo), var(--purpura) 45%, var(--lila) 100%);
+  }
+  #pantalla-bloqueo.visible{ display:flex; }
+  #pantalla-bloqueo .icono-candado{ font-size:44px; }
+  #pantalla-bloqueo h2{ font-family:'Dancing Script', cursive; color:#fff; font-size:30px; margin:0; }
+  #pantalla-bloqueo input{
+    width:180px; text-align:center; letter-spacing:10px; font-size:22px; padding:12px 10px;
+    border-radius:14px; border:none; outline:none; font-family:'Quicksand',sans-serif;
+  }
+  #pantalla-bloqueo .error-pin{ color:#ffd9e2; font-size:12.5px; min-height:16px; }
+  #pantalla-bloqueo button.confirmar-pin{ background:rgba(255,255,255,0.85); color:var(--purpura-profundo); border:none; border-radius:14px; padding:11px 24px; font-weight:700; cursor:pointer; }
+  #pantalla-bloqueo .ayuda-pin{ background:none; border:none; color:rgba(255,255,255,0.85); text-decoration:underline; font-size:12.5px; cursor:pointer; margin-top:6px; }
 
   ::-webkit-scrollbar{ width:6px; }
   ::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.4); border-radius:10px; }
@@ -535,6 +501,16 @@
 <div id="velo-modo"></div>
 <div id="fondo-oscuro"></div>
 
+<!-- Pantalla de bloqueo (solo si se configura PIN) -->
+<div id="pantalla-bloqueo" role="dialog" aria-modal="true" aria-label="Bloc bloqueado">
+  <div class="icono-candado">🔒</div>
+  <h2>Este espacio es tuyo</h2>
+  <input id="input-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="off">
+  <div class="error-pin" id="error-pin"></div>
+  <button class="confirmar-pin" onclick="intentarDesbloquear()">Entrar</button>
+  <button class="ayuda-pin" onclick="mostrarPistaPin()">Olvidé mi código</button>
+</div>
+
 <div id="app">
   <header>
     <h1 class="titulo">Flor de Maria Huillca ccasa</h1>
@@ -545,24 +521,40 @@
     <aside id="barra-carpetas">
       <div class="barra-titulo">
         <span>🌷 Mis carpetas</span>
-        <button class="cerrar-barra" onclick="cerrarCarpetas()">✕</button>
+        <button class="cerrar-barra" onclick="cerrarCarpetas()" aria-label="Cerrar carpetas">✕</button>
       </div>
       <div id="lista-carpetas"></div>
       <form class="nueva-carpeta-form" onsubmit="crearCarpeta(event)">
-        <input id="input-nueva-carpeta" type="text" placeholder="Nueva carpeta..." maxlength="30">
-        <button type="submit">＋</button>
+        <input id="input-nueva-carpeta" type="text" placeholder="Nueva carpeta..." maxlength="30" aria-label="Nombre de la nueva carpeta">
+        <button type="submit" aria-label="Crear carpeta">＋</button>
       </form>
     </aside>
 
     <main id="panel-principal">
       <div id="barra-superior">
-        <button id="abrir-barra" onclick="abrirCarpetas()" title="Carpetas">☰</button>
+        <button id="abrir-barra" onclick="abrirCarpetas()" title="Carpetas" aria-label="Abrir carpetas">☰</button>
         <div id="carpeta-actual-nombre">Todas mis notas</div>
-        <button id="boton-buscar" onclick="toggleBusqueda()" title="Buscar">🔍</button>
-        <button id="boton-ajustes" onclick="abrirAjustes()" title="Personalizar">⚙️</button>
+        <button id="boton-recordatorio" onclick="abrirModalRecordatorio()" title="Para ti" aria-label="Abrir recordatorio de amor">💌</button>
+        <button id="boton-papelera" onclick="abrirModalPapelera()" title="Papelera" aria-label="Abrir papelera">🗑️</button>
+        <button id="boton-cartas" onclick="abrirModalCartas()" title="Cartas de amor" aria-label="Abrir cartas programadas">✉️</button>
+        <button id="boton-buscar" onclick="toggleBusqueda()" title="Buscar" aria-label="Buscar notas">🔍</button>
+        <button id="boton-orden" onclick="toggleOrden()" title="Ordenar de la A a la Z" aria-label="Cambiar orden de las páginas">🔤</button>
+        <button id="boton-ajustes" onclick="abrirAjustes()" title="Personalizar" aria-label="Abrir ajustes">⚙️</button>
       </div>
+
+      <div id="banner-respaldo">
+        <span class="icono">🌸</span>
+        <span class="texto-banner" id="texto-banner-respaldo">Hace tiempo que no guardas un respaldo. Descárgalo para no perder tus páginas.</span>
+        <button class="btn-respaldar" onclick="exportarRespaldo()">Respaldar</button>
+        <button class="btn-cerrar-banner" onclick="ocultarBannerRespaldo()" aria-label="Cerrar aviso">✕</button>
+      </div>
+
       <div id="fila-busqueda">
-        <input id="buscar-notas" type="text" placeholder="Buscar en esta carpeta...">
+        <input id="buscar-notas" type="text" placeholder="Buscar en esta carpeta..." aria-label="Buscar notas">
+        <label class="fila-busqueda-opcion">
+          <input type="checkbox" id="chk-buscar-todas" onchange="renderNotas(document.getElementById('buscar-notas').value)">
+          Buscar en todas mis carpetas
+        </label>
       </div>
       <div id="fila-categorias" class="fila-chips"></div>
       <div id="vista-lista"></div>
@@ -570,25 +562,31 @@
   </div>
 </div>
 
-<button id="boton-mas" onclick="nuevaNota()">＋</button>
+<button id="boton-mas" onclick="nuevaNota()" aria-label="Nueva página">＋</button>
 
 <div id="vista-editor">
   <div class="editor-barra">
-    <button class="editor-btn" onclick="cerrarEditor()">←</button>
+    <button class="editor-btn" onclick="cerrarEditor()" aria-label="Volver">←</button>
     <input id="editor-titulo" type="text" placeholder="Título de la página...">
-    <button class="editor-btn" id="editor-fijar" onclick="toggleFijarActual()" title="Fijar página">📌</button>
-    <button class="editor-btn" onclick="borrarNotaActual()" title="Eliminar">🗑️</button>
+    <button class="editor-btn" onclick="compartirNotaActual()" title="Compartir" aria-label="Compartir página">📤</button>
+    <button class="editor-btn" onclick="abrirModalPlantillas()" title="Usar plantilla" aria-label="Usar plantilla">📋</button>
+    <button class="editor-btn" onclick="duplicarNotaActual()" title="Duplicar página" aria-label="Duplicar página">⧉</button>
+    <button class="editor-btn" id="editor-fijar" onclick="toggleFijarActual()" title="Fijar página" aria-label="Fijar página">📌</button>
+    <button class="editor-btn" onclick="borrarNotaActual()" title="Eliminar" aria-label="Eliminar página">🗑️</button>
   </div>
   <div id="fila-categorias-editor" class="fila-chips"></div>
-  <textarea id="editor-contenido" placeholder="Escribe aquí lo que quieras recordar..."></textarea>
-  <div id="editor-pie">Se guarda solo, como pétalo que cae ✿</div>
+  <textarea id="editor-contenido" placeholder="Escribe aquí lo que quieras recordar..." aria-label="Contenido de la página"></textarea>
+  <div id="editor-pie">
+    <span id="indicador-guardado">Se guarda solo, como pétalo que cae ✿</span>
+    <span id="contador-palabras">0 palabras</span>
+  </div>
 </div>
 
 <div id="panel-ajustes" class="panel-modal">
   <div class="panel-modal-inner">
     <div class="panel-modal-titulo">
       <span>✿ Personaliza tu bloc</span>
-      <button class="cerrar-barra" onclick="cerrarAjustes()">✕</button>
+      <button class="cerrar-barra" onclick="cerrarAjustes()" aria-label="Cerrar ajustes">✕</button>
     </div>
 
     <div class="ajuste-seccion">
@@ -602,13 +600,18 @@
     <div class="ajuste-seccion">
       <div class="ajuste-etiqueta">Paleta de color</div>
       <div class="opciones-tema" id="opciones-tema">
-        <button class="swatch-tema" data-paleta="amanecer" title="Amanecer (morado y rosado)" onclick="cambiarPaleta('amanecer')"></button>
-        <button class="swatch-tema" data-paleta="cielo" title="Cielo (azul)" onclick="cambiarPaleta('cielo')"></button>
+        <button class="swatch-tema" data-paleta="amanecer" title="Amanecer" onclick="cambiarPaleta('amanecer')"></button>
+        <button class="swatch-tema" data-paleta="cielo" title="Cielo" onclick="cambiarPaleta('cielo')"></button>
         <button class="swatch-tema" data-paleta="morado" title="Morado" onclick="cambiarPaleta('morado')"></button>
         <button class="swatch-tema" data-paleta="lila" title="Lila" onclick="cambiarPaleta('lila')"></button>
         <button class="swatch-tema" data-paleta="plata" title="Plata" onclick="cambiarPaleta('plata')"></button>
         <button class="swatch-tema" data-paleta="rosapastel" title="Rosa pastel" onclick="cambiarPaleta('rosapastel')"></button>
-        <button class="swatch-tema" data-paleta="arcoiris" title="Ondas (todos tus colores)" onclick="cambiarPaleta('arcoiris')"></button>
+        <button class="swatch-tema" data-paleta="arcoiris" title="Ondas" onclick="cambiarPaleta('arcoiris')"></button>
+
+        <div class="swatch-custom-container" title="Elegir tu propio color">
+          <input type="color" class="swatch-custom-input" id="picker-color-personalizado" onchange="aplicarColorPersonalizado(this.value)" aria-label="Elegir color personalizado">
+          <div class="swatch-custom-btn" id="btn-custom-color">🎨</div>
+        </div>
       </div>
     </div>
 
@@ -633,48 +636,166 @@
       <div class="ajuste-etiqueta">Categorías</div>
       <div id="lista-categorias-ajustes"></div>
       <form id="form-nueva-categoria" onsubmit="crearCategoria(event)">
-        <input id="input-nueva-categoria" type="text" placeholder="Nueva categoría..." maxlength="18">
+        <input id="input-nueva-categoria" type="text" placeholder="Nueva categoría..." maxlength="18" aria-label="Nombre de la nueva categoría">
         <div class="opciones-color-categoria" id="opciones-color-categoria"></div>
         <button type="submit" class="boton-respaldo">＋ Agregar categoría</button>
       </form>
     </div>
 
     <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Privacidad</div>
+      <p class="ajuste-texto">Pon un código de 4 a 6 números para que este bloc solo lo abras tú. No es una protección fuerte, solo evita miradas curiosas.</p>
+      <button class="boton-respaldo" id="btn-config-pin" onclick="abrirConfigPin()">🔒 Configurar código</button>
+    </div>
+
+    <div class="ajuste-seccion">
       <div class="ajuste-etiqueta">Respaldo de tus páginas</div>
-      <p class="ajuste-texto">Guarda una copia en tu teléfono o computadora para nunca perder lo que escribas, aunque cambies de dispositivo.</p>
+      <p class="ajuste-texto" id="texto-ultimo-respaldo">Guarda una copia en tu teléfono o computadora para nunca perder lo que escribas.</p>
       <button class="boton-respaldo" onclick="exportarRespaldo()">⬇️ Descargar respaldo</button>
       <button class="boton-respaldo secundario" onclick="document.getElementById('input-restaurar').click()">⬆️ Restaurar respaldo</button>
       <input type="file" id="input-restaurar" accept="application/json" style="display:none" onchange="importarRespaldo(event)">
     </div>
+
+    <div class="ajuste-seccion">
+      <div class="ajuste-etiqueta">Cómo usarlo como acceso directo</div>
+      <p class="ajuste-texto">
+        <strong>Android (Chrome):</strong> toca los tres puntos ⋮ arriba a la derecha y elige "Añadir a pantalla de inicio".<br><br>
+        <strong>iPhone (Safari):</strong> toca el botón de compartir 📤 y elige "Añadir a pantalla de inicio".<br><br>
+        Así el icono aparecerá como una app normal. Si algún día cambias de teléfono, usa "Descargar respaldo" antes y "Restaurar respaldo" en el nuevo.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Plantillas -->
+<div id="modal-plantillas" class="modal-plantillas">
+  <div class="tarjeta-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:18px;">📋 Plantillas Rápidas</strong>
+      <button class="cerrar-barra" onclick="cerrarModalPlantillas()" style="color:#333;" aria-label="Cerrar plantillas">✕</button>
+    </div>
+    <div class="item-plantilla" onclick="insertarPlantilla('estudio')">📖 Estudio de Escrituras</div>
+    <div class="item-plantilla" onclick="insertarPlantilla('diario')">📝 Diario del Día</div>
+    <div class="item-plantilla" onclick="insertarPlantilla('personas')">👥 Registro de Contactos</div>
+  </div>
+</div>
+
+<!-- Modal Cartas Programadas -->
+<div id="modal-cartas" class="modal-cartas">
+  <div class="tarjeta-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:18px;">✉️ Cartas de Amor</strong>
+      <button class="cerrar-barra" onclick="cerrarModalCartas()" style="color:#333;" aria-label="Cerrar cartas">✕</button>
+    </div>
+    <div id="contenedor-cartas" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- Modal Bienvenida (guía rápida, solo la primera vez) -->
+<div id="modal-bienvenida" class="modal-cartas">
+  <div class="tarjeta-modal tarjeta-amor">
+    <div class="amor-encabezado">
+      <span class="emoji-monito">🐒🌷⭐</span>
+      <p class="amor-titulo">¡Bienvenida a tu bloc!</p>
+      <p class="amor-subtitulo">esto es todo lo que necesitas saber, tranquila</p>
+    </div>
+    <ul class="lista-amor">
+      <li><span class="punto-amor">＋</span><span>El botón rosa grande crea una página nueva. Se guarda sola mientras escribes, no tienes que hacer nada más.</span></li>
+      <li><span class="punto-amor">☰</span><span>Aquí están tus carpetas, para organizar tus páginas como quieras.</span></li>
+      <li><span class="punto-amor">💌</span><span>Este corazón siempre tendrá algo lindo para ti.</span></li>
+      <li><span class="punto-amor">✉️</span><span>Aquí hay cartas que se van a abrir solas en fechas especiales.</span></li>
+      <li><span class="punto-amor">🔍 🔤</span><span>Sirven para buscar una página o para ordenarlas de la A a la Z.</span></li>
+      <li><span class="punto-amor">🗑️</span><span>Si borras algo por error, aquí lo puedes recuperar durante 30 días.</span></li>
+      <li><span class="punto-amor">⚙️</span><span>Aquí puedes cambiar colores, letra grande, y lo más importante: descargar un respaldo de tus páginas antes de cambiar de teléfono.</span></li>
+    </ul>
+    <button class="boton-respaldo" style="margin-top:4px;" onclick="cerrarModalBienvenida()">Entendido, ¡vamos! 🌷</button>
+  </div>
+</div>
+
+<!-- Modal Para ti (recordatorio de amor) -->
+<div id="modal-recordatorio" class="modal-cartas">
+  <div class="tarjeta-modal tarjeta-amor">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:18px; color:var(--purpura-profundo);">💌 Para ti</strong>
+      <button class="cerrar-barra" onclick="cerrarModalRecordatorio()" style="color:#333; background:rgba(122,90,160,0.15);" aria-label="Cerrar recordatorio">✕</button>
+    </div>
+
+    <div class="amor-encabezado">
+      <span class="emoji-monito">🐒🌷</span>
+      <p class="amor-titulo">Mi niña con mejillas de melocotón</p>
+      <p class="amor-subtitulo">unas cositas que quiero que nunca olvides</p>
+    </div>
+
+    <ul class="lista-amor">
+      <li><span class="punto-amor">🐒</span><span>Tienes unas mejillas muy lindas, iguales a un melocotón.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes unos ojos donde se pueden ver el mar y las olas.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes unos labios delgados y finos, tan femeninos, color cereza.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes una nariz tan adorable.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes unas pestañas tan hermosas.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes un cabello tan lacio y hermoso.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes deditos delgados que hacen resaltar mucho tus anillos y tus manitos.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes la altura perfecta para poder acariciar tu cabello y besarte la frente.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes una sonrisa preciosa; cada vez que sonríes, para mí el tiempo se detiene un instante.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes unos hoyuelos tan únicos y preciosos.</span></li>
+      <li><span class="punto-amor">🐒</span><span>Tienes unos lunares tan lindos que me pasaré la vida entera besándolos.</span></li>
+    </ul>
+
+    <div class="amor-divisor">✿ ✿ ✿</div>
+
+    <p class="amor-parrafo">Me encanta todo de ti, y lo más importante: me encanta tu voz. Tu voz es una melodía, pero no cualquier melodía; es una melodía que, cuando la escucho, me transmite una paz enorme, una paz que me llega al corazón.</p>
+    <p class="amor-parrafo">No solamente tu voz me encanta, me encanta tu risa. Es tan alegre que, cuando la escucho, solo me quedo con ganas de querer escuchar más.</p>
+    <p class="amor-parrafo">Contigo me siento amado, me siento querido, me siento complementado, me siento apoyado, me siento en paz, me siento seguro, me siento comprendido.</p>
+    <p class="amor-parrafo">Te amo, y amo todo de ti. Permíteme conocerte más y permíteme llevarte de la mano, mi niña con mejillas de melocotón. 🐒🌸</p>
+
+    <p class="amor-firma">— con todo mi corazón</p>
+  </div>
+</div>
+
+<!-- Modal Papelera -->
+<div id="modal-papelera" class="modal-plantillas">
+  <div class="tarjeta-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:18px;">🗑️ Papelera</strong>
+      <button class="cerrar-barra" onclick="cerrarModalPapelera()" aria-label="Cerrar papelera">✕</button>
+    </div>
+    <p style="font-size:12px; opacity:0.7; margin:8px 0 0;">Lo que borras queda aquí 30 días por si te arrepientes, y luego se elimina solo.</p>
+    <div id="contenedor-papelera" style="margin-top:10px;"></div>
   </div>
 </div>
 
 <script>
 /* ============ Datos ============ */
 const CLAVE = 'flordemaria_bloc_v3';
+const DIAS_PAPELERA = 30;
 const COLORES_CATEGORIA = [
-  { nombre:'morado', hex:'#7a5aa0' },
-  { nombre:'lila', hex:'#b79bd6' },
-  { nombre:'plata', hex:'#9a98ab' },
-  { nombre:'rosa', hex:'#eab8cc' },
-  { nombre:'azul', hex:'#6fa3c9' },
-  { nombre:'menta', hex:'#8fc9ab' },
+  { nombre:'morado', hex:'#7a5aa0' }, { nombre:'lila', hex:'#b79bd6' },
+  { nombre:'plata', hex:'#9a98ab' }, { nombre:'rosa', hex:'#eab8cc' },
+  { nombre:'azul', hex:'#6fa3c9' }, { nombre:'menta', hex:'#8fc9ab' },
   { nombre:'dorado', hex:'#d9b26a' }
 ];
 
 let datos = cargarDatos();
 let carpetaActivaId = datos.carpetas[0] ? datos.carpetas[0].id : null;
 let notaActualId = null;
-let panelAbierto = null; // 'carpetas' | 'ajustes' | null
+let panelAbierto = null;
 let categoriaFiltroId = null;
 let colorNuevaCategoriaSeleccionado = COLORES_CATEGORIA[0].hex;
+let bloqueado = false;
+let ordenAlfabetico = false;
 
 function cargarDatos(){
   let guardado = null;
-  try{ guardado = JSON.parse(localStorage.getItem(CLAVE)); }catch(e){}
-  if(guardado && guardado.carpetas){
-    guardado.ajustes = Object.assign({ paleta:'amanecer', modo:'claro', tamano:'mediano', animacion:true }, guardado.ajustes || {});
+  try{ guardado = JSON.parse(localStorage.getItem(CLAVE)); }
+  catch(e){ console.warn('No se pudo leer lo guardado, se usará un bloc nuevo.', e); }
+
+  if(guardado && Array.isArray(guardado.carpetas)){
+    guardado.ajustes = Object.assign({
+      paleta:'amanecer', modo:'claro', tamano:'mediano', animacion:true,
+      colorCustom:null, pinHash:null, pinPista:'', ultimoRespaldo:null, tourVisto:false
+    }, guardado.ajustes || {});
     guardado.categorias = guardado.categorias || [];
+    guardado.papelera = guardado.papelera || { carpetas: [], notas: [] };
+    guardado.carpetas.forEach(c => { c.notas = c.notas || []; c.notas.forEach(n => { if(!n.creado) n.creado = n.actualizado || Date.now(); }); });
     return guardado;
   }
   return {
@@ -689,32 +810,89 @@ function cargarDatos(){
       { id:'estudio', nombre:'Estudio', color:'#6fa3c9' },
       { id:'personal', nombre:'Personal', color:'#eab8cc' }
     ],
-    ajustes: { paleta:'amanecer', modo:'claro', tamano:'mediano', animacion:true }
+    papelera: { carpetas: [], notas: [] },
+    ajustes: { paleta:'amanecer', modo:'claro', tamano:'mediano', animacion:true, colorCustom:null, pinHash:null, pinPista:'', ultimoRespaldo:null, tourVisto:false }
   };
 }
+
 function guardarDatos(){
-  try{ localStorage.setItem(CLAVE, JSON.stringify(datos)); }
-  catch(e){ console.warn('No se pudo guardar localmente:', e); }
-}
-function idUnico(){
-  return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-}
-function carpetaPorId(id){
-  return datos.carpetas.find(c => c.id === id);
-}
-function categoriaPorId(id){
-  return datos.categorias.find(c => c.id === id);
-}
-function escapar(texto){
-  const d = document.createElement('div');
-  d.textContent = texto;
-  return d.innerHTML;
+  try{
+    localStorage.setItem(CLAVE, JSON.stringify(datos));
+    return true;
+  }catch(e){
+    console.warn('No se pudo guardar localmente:', e);
+    if(e && (e.name === 'QuotaExceededError' || e.code === 22)){
+      alert('⚠️ Tu teléfono no tiene más espacio para guardar aquí.\n\nDescarga un respaldo ahora mismo y borra algunas páginas viejas para liberar espacio.');
+    } else {
+      alert('⚠️ Hubo un problema guardando esta página. Si puedes, copia el texto a otro lugar por si acaso.');
+    }
+    return false;
+  }
 }
 
-/* ============ Render: carpetas ============ */
+function idUnico(){ return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function carpetaPorId(id){ return datos.carpetas.find(c => c.id === id); }
+function categoriaPorId(id){ return datos.categorias.find(c => c.id === id); }
+function escapar(texto){ const d = document.createElement('div'); d.textContent = texto || ''; return d.innerHTML; }
+function formatearFecha(ts){ return new Date(ts).toLocaleString('es', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}); }
+
+/* ============ Pantalla de bloqueo (PIN) ============ */
+function hashSimple(texto){
+  let h = 5381;
+  for(let i = 0; i < texto.length; i++){ h = ((h << 5) + h) + texto.charCodeAt(i); h = h | 0; }
+  return String(h);
+}
+function revisarBloqueo(){
+  if(datos.ajustes.pinHash){
+    bloqueado = true;
+    document.getElementById('pantalla-bloqueo').classList.add('visible');
+    document.getElementById('app').style.visibility = 'hidden';
+    document.getElementById('boton-mas').style.visibility = 'hidden';
+    setTimeout(() => document.getElementById('input-pin').focus(), 200);
+  }
+}
+function intentarDesbloquear(){
+  const val = document.getElementById('input-pin').value.trim();
+  if(hashSimple(val) === datos.ajustes.pinHash){
+    bloqueado = false;
+    document.getElementById('pantalla-bloqueo').classList.remove('visible');
+    document.getElementById('app').style.visibility = 'visible';
+    document.getElementById('boton-mas').style.visibility = 'visible';
+    document.getElementById('input-pin').value = '';
+    document.getElementById('error-pin').textContent = '';
+    if(!datos.ajustes.tourVisto){ setTimeout(abrirModalBienvenida, 400); }
+  } else {
+    document.getElementById('error-pin').textContent = 'Ese código no es correcto, inténtalo otra vez.';
+    document.getElementById('input-pin').value = '';
+    document.getElementById('input-pin').focus();
+  }
+}
+document.getElementById('input-pin').addEventListener('keydown', (e) => { if(e.key === 'Enter') intentarDesbloquear(); });
+function mostrarPistaPin(){
+  const pista = datos.ajustes.pinPista;
+  alert(pista ? ('💡 Tu pista: ' + pista) : 'No guardaste una pista. La única forma de continuar es restaurando un respaldo.');
+}
+function abrirConfigPin(){
+  if(datos.ajustes.pinHash){
+    if(confirm('Ya tienes un código configurado. ¿Quieres quitarlo?')){
+      datos.ajustes.pinHash = null; datos.ajustes.pinPista = ''; guardarDatos();
+      alert('Código eliminado. Tu bloc ya no pedirá contraseña.');
+    }
+    return;
+  }
+  const nuevo = prompt('Escribe un código de 4 a 6 números:');
+  if(nuevo === null) return;
+  if(!/^\d{4,6}$/.test(nuevo)){ alert('El código debe tener entre 4 y 6 números.'); return; }
+  const pista = prompt('Escribe una pista para recordarlo (opcional):') || '';
+  datos.ajustes.pinHash = hashSimple(nuevo);
+  datos.ajustes.pinPista = pista;
+  guardarDatos();
+  alert('¡Listo! Tu bloc pedirá este código la próxima vez que lo abras.');
+}
+
+/* Render carpetas */
 function renderCarpetas(){
-  const cont = document.getElementById('lista-carpetas');
-  cont.innerHTML = '';
+  const cont = document.getElementById('lista-carpetas'); cont.innerHTML = '';
   datos.carpetas.forEach(c => {
     const div = document.createElement('div');
     div.className = 'carpeta' + (c.id === carpetaActivaId ? ' activa' : '');
@@ -722,453 +900,565 @@ function renderCarpetas(){
       <span class="icono-carpeta">🌷</span>
       <span class="nombre-carpeta">${escapar(c.nombre)}</span>
       <span class="cuenta">${c.notas.length}</span>
-      <button class="borrar-carpeta" title="Eliminar carpeta">✕</button>
+      <button class="icono-accion" title="Renombrar" aria-label="Renombrar carpeta">✎</button>
+      <button class="icono-accion" title="Eliminar carpeta" aria-label="Eliminar carpeta">✕</button>
     `;
     div.querySelector('.nombre-carpeta').onclick = () => seleccionarCarpeta(c.id);
     div.querySelector('.icono-carpeta').onclick = () => seleccionarCarpeta(c.id);
     div.querySelector('.cuenta').onclick = () => seleccionarCarpeta(c.id);
-    div.querySelector('.borrar-carpeta').onclick = (ev) => { ev.stopPropagation(); eliminarCarpeta(c.id); };
+    const [btnRenombrar, btnBorrar] = div.querySelectorAll('.icono-accion');
+    btnRenombrar.onclick = (ev) => { ev.stopPropagation(); renombrarCarpeta(c.id); };
+    btnBorrar.onclick = (ev) => { ev.stopPropagation(); eliminarCarpeta(c.id); };
     cont.appendChild(div);
   });
 }
-
 function seleccionarCarpeta(id){
-  carpetaActivaId = id;
-  categoriaFiltroId = null;
+  carpetaActivaId = id; categoriaFiltroId = null;
   document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(id).nombre;
   document.getElementById('buscar-notas').value = '';
-  renderCarpetas();
-  renderFilaCategorias();
-  renderNotas();
-  cerrarCarpetas();
+  document.getElementById('chk-buscar-todas').checked = false;
+  renderCarpetas(); renderFilaCategorias(); renderNotas(); cerrarCarpetas();
 }
-
 function crearCarpeta(ev){
   ev.preventDefault();
-  const input = document.getElementById('input-nueva-carpeta');
-  const nombre = input.value.trim();
+  const input = document.getElementById('input-nueva-carpeta'); const nombre = input.value.trim();
   if(!nombre) return;
   const nueva = { id: idUnico(), nombre, notas: [] };
-  datos.carpetas.push(nueva);
-  input.value = '';
-  guardarDatos();
-  seleccionarCarpeta(nueva.id);
+  datos.carpetas.push(nueva); input.value = ''; guardarDatos(); seleccionarCarpeta(nueva.id);
 }
-
+function renombrarCarpeta(id){
+  const carpeta = carpetaPorId(id); if(!carpeta) return;
+  const nuevo = prompt('Nuevo nombre para esta carpeta:', carpeta.nombre);
+  if(nuevo === null) return;
+  const limpio = nuevo.trim().slice(0, 30);
+  if(!limpio) return;
+  carpeta.nombre = limpio; guardarDatos(); renderCarpetas();
+  if(carpetaActivaId === id) document.getElementById('carpeta-actual-nombre').textContent = limpio;
+}
 function eliminarCarpeta(id){
-  if(datos.carpetas.length <= 1){
-    alert('Debe quedar al menos una carpeta 🌷');
-    return;
-  }
-  if(!confirm('¿Eliminar esta carpeta y todas sus páginas?')) return;
+  if(datos.carpetas.length <= 1){ alert('Debe quedar al menos una carpeta 🌷'); return; }
+  const carpeta = carpetaPorId(id);
+  const aviso = carpeta.notas.length > 0
+    ? `Esta carpeta tiene ${carpeta.notas.length} página(s). Se moverán a la papelera por ${DIAS_PAPELERA} días. ¿Continuar?`
+    : '¿Eliminar esta carpeta vacía?';
+  if(!confirm(aviso)) return;
   datos.carpetas = datos.carpetas.filter(c => c.id !== id);
+  datos.papelera.carpetas.push({ carpeta, eliminadoEn: Date.now() });
   if(carpetaActivaId === id) carpetaActivaId = datos.carpetas[0].id;
   guardarDatos();
   document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(carpetaActivaId).nombre;
-  renderCarpetas();
-  renderNotas();
+  renderCarpetas(); renderNotas();
 }
+function abrirCarpetas(){ document.getElementById('barra-carpetas').classList.add('abierta'); document.getElementById('fondo-oscuro').classList.add('visible'); panelAbierto = 'carpetas'; }
+function cerrarCarpetas(){ document.getElementById('barra-carpetas').classList.remove('abierta'); document.getElementById('fondo-oscuro').classList.remove('visible'); if(panelAbierto === 'carpetas') panelAbierto = null; }
+document.getElementById('fondo-oscuro').onclick = () => { if(panelAbierto === 'carpetas') cerrarCarpetas(); else if(panelAbierto === 'ajustes') cerrarAjustes(); };
 
-function abrirCarpetas(){
-  document.getElementById('barra-carpetas').classList.add('abierta');
-  document.getElementById('fondo-oscuro').classList.add('visible');
-  panelAbierto = 'carpetas';
-}
-function cerrarCarpetas(){
-  document.getElementById('barra-carpetas').classList.remove('abierta');
-  document.getElementById('fondo-oscuro').classList.remove('visible');
-  if(panelAbierto === 'carpetas') panelAbierto = null;
-}
-document.getElementById('fondo-oscuro').onclick = () => {
-  if(panelAbierto === 'carpetas') cerrarCarpetas();
+/* Cerrar modales */
+document.addEventListener('keydown', (e) => {
+  if(e.key !== 'Escape' || bloqueado) return;
+  if(document.getElementById('vista-editor').classList.contains('abierta')) cerrarEditor();
+  else if(document.getElementById('modal-plantillas').classList.contains('abierto')) cerrarModalPlantillas();
+  else if(document.getElementById('modal-cartas').classList.contains('abierto')) cerrarModalCartas();
+  else if(document.getElementById('modal-recordatorio').classList.contains('abierto')) cerrarModalRecordatorio();
+  else if(document.getElementById('modal-bienvenida').classList.contains('abierto')) cerrarModalBienvenida();
+  else if(document.getElementById('modal-papelera').classList.contains('abierto')) cerrarModalPapelera();
   else if(panelAbierto === 'ajustes') cerrarAjustes();
-};
+  else if(panelAbierto === 'carpetas') cerrarCarpetas();
+});
+[['modal-plantillas', cerrarModalPlantillas], ['modal-cartas', cerrarModalCartas], ['modal-recordatorio', cerrarModalRecordatorio], ['modal-bienvenida', cerrarModalBienvenida], ['modal-papelera', cerrarModalPapelera]].forEach(([id, cerrar]) => {
+  document.getElementById(id).addEventListener('click', (e) => { if(e.target.id === id) cerrar(); });
+});
 
-/* ============ Búsqueda ============ */
+/* Orden de la lista */
+function toggleOrden(){
+  ordenAlfabetico = !ordenAlfabetico;
+  document.getElementById('boton-orden').classList.toggle('activo', ordenAlfabetico);
+  document.getElementById('boton-orden').title = ordenAlfabetico ? 'Ordenar por más reciente' : 'Ordenar de la A a la Z';
+  renderNotas(document.getElementById('buscar-notas').value);
+}
+
+/* Búsqueda */
 function toggleBusqueda(){
   const fila = document.getElementById('fila-busqueda');
   const visible = fila.classList.toggle('visible');
-  if(visible){
-    setTimeout(() => document.getElementById('buscar-notas').focus(), 150);
-  } else {
-    document.getElementById('buscar-notas').value = '';
-    renderNotas();
-  }
+  if(visible){ setTimeout(() => document.getElementById('buscar-notas').focus(), 150); }
+  else { document.getElementById('buscar-notas').value = ''; document.getElementById('chk-buscar-todas').checked = false; renderNotas(); }
 }
 document.getElementById('buscar-notas').addEventListener('input', (e) => renderNotas(e.target.value));
 
-/* ============ Categorías: filtro en la lista ============ */
+/* Categorías filtro */
 function renderFilaCategorias(){
-  const cont = document.getElementById('fila-categorias');
-  cont.innerHTML = '';
+  const cont = document.getElementById('fila-categorias'); cont.innerHTML = '';
   const chipTodas = document.createElement('button');
   chipTodas.className = 'chip chip-todas' + (categoriaFiltroId === null ? ' activo' : '');
   chipTodas.textContent = 'Todas';
-  chipTodas.onclick = () => {
-    categoriaFiltroId = null;
-    renderFilaCategorias();
-    renderNotas(document.getElementById('buscar-notas').value);
-  };
+  chipTodas.onclick = () => { categoriaFiltroId = null; renderFilaCategorias(); renderNotas(document.getElementById('buscar-notas').value); };
   cont.appendChild(chipTodas);
   datos.categorias.forEach(c => {
     const chip = document.createElement('button');
     chip.className = 'chip' + (categoriaFiltroId === c.id ? ' activo' : '');
     chip.style.color = c.color;
     chip.innerHTML = `<span class="punto" style="background:${c.color}"></span>${escapar(c.nombre)}`;
-    chip.onclick = () => {
-      categoriaFiltroId = c.id;
-      renderFilaCategorias();
-      renderNotas(document.getElementById('buscar-notas').value);
-    };
+    chip.onclick = () => { categoriaFiltroId = c.id; renderFilaCategorias(); renderNotas(document.getElementById('buscar-notas').value); };
     cont.appendChild(chip);
   });
 }
 
-/* ============ Render: notas ============ */
+/* Render notas */
 function renderNotas(filtro){
   filtro = (filtro || '').trim().toLowerCase();
+  const buscarTodas = document.getElementById('chk-buscar-todas').checked;
   const cont = document.getElementById('vista-lista');
-  const carpeta = carpetaPorId(carpetaActivaId);
   cont.innerHTML = '';
-  if(!carpeta){ return; }
 
-  let notas = carpeta.notas;
-  if(categoriaFiltroId){
-    notas = notas.filter(n => n.categoriaId === categoriaFiltroId);
+  let notas = [];
+  if(buscarTodas && filtro){
+    datos.carpetas.forEach(carp => {
+      carp.notas.forEach(n => notas.push(Object.assign({}, n, { _carpetaNombre: carp.nombre })));
+    });
+  } else {
+    const carpeta = carpetaPorId(carpetaActivaId);
+    if(!carpeta) return;
+    notas = carpeta.notas;
+    if(categoriaFiltroId){ notas = notas.filter(n => n.categoriaId === categoriaFiltroId); }
   }
-  if(filtro){
-    notas = notas.filter(n => (n.titulo + ' ' + n.contenido).toLowerCase().includes(filtro));
-  }
+  if(filtro){ notas = notas.filter(n => (n.titulo + ' ' + n.contenido).toLowerCase().includes(filtro)); }
 
   if(notas.length === 0){
-    cont.innerHTML = (filtro || categoriaFiltroId)
-      ? '<div class="vacio">No encontré páginas con esos filtros 🌷</div>'
-      : '<div class="vacio">Aún no hay páginas aquí.<br>Toca ＋ para escribir la primera 🌸</div>';
+    cont.innerHTML = (filtro || categoriaFiltroId) ? '<div class="vacio">No encontré páginas con esos filtros 🌷</div>' : '<div class="vacio">Aún no hay páginas aquí.<br>Toca ＋ para escribir la primera 🌸</div>';
     return;
   }
 
-  [...notas]
-    .sort((a,b) => (b.fijada?1:0) - (a.fijada?1:0) || b.actualizado - a.actualizado)
-    .forEach(n => {
-      const cat = n.categoriaId ? categoriaPorId(n.categoriaId) : null;
-      const div = document.createElement('div');
-      div.className = 'nota-tarjeta';
-      const fecha = new Date(n.actualizado).toLocaleString('es', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
-      div.innerHTML = `
-        <span class="barra-categoria" style="background:${cat ? cat.color : 'transparent'}"></span>
-        <button class="boton-fijar ${n.fijada ? 'activo' : ''}" title="Fijar">📌</button>
-        <div class="nota-titulo">${escapar(n.titulo || 'Sin título')}</div>
-        <div class="nota-extracto">${escapar(n.contenido || 'Página en blanco...')}</div>
-        <div class="nota-pie">
-          ${cat ? `<span class="nota-categoria" style="color:${cat.color}">${escapar(cat.nombre)}</span>` : '<span></span>'}
-          <span class="nota-fecha">${fecha}</span>
-        </div>
-      `;
-      div.querySelector('.boton-fijar').onclick = (ev) => { ev.stopPropagation(); togglePin(n.id); };
-      div.onclick = () => abrirEditor(n.id);
-      cont.appendChild(div);
-    });
+  [...notas].sort((a,b) => (b.fijada?1:0) - (a.fijada?1:0) || (ordenAlfabetico ? (a.titulo||'Sin título').localeCompare(b.titulo||'Sin título', 'es') : b.actualizado - a.actualizado)).forEach(n => {
+    const cat = n.categoriaId ? categoriaPorId(n.categoriaId) : null;
+    const div = document.createElement('div'); div.className = 'nota-tarjeta';
+    const fecha = formatearFecha(n.actualizado);
+    div.innerHTML = `
+      <span class="barra-categoria" style="background:${cat ? cat.color : 'transparent'}"></span>
+      <button class="boton-fijar ${n.fijada ? 'activo' : ''}" title="Fijar" aria-label="Fijar página">📌</button>
+      ${n._carpetaNombre ? `<div class="etiqueta-carpeta-origen">${escapar(n._carpetaNombre)}</div>` : ''}
+      <div class="nota-titulo">${escapar(n.titulo || 'Sin título')}</div>
+      <div class="nota-extracto">${escapar(n.contenido || 'Página en blanco...')}</div>
+      <div class="nota-pie">
+        ${cat ? `<span class="nota-categoria" style="color:${cat.color}">${escapar(cat.nombre)}</span>` : '<span></span>'}
+        <span class="nota-fecha">${fecha}</span>
+      </div>
+    `;
+    div.querySelector('.boton-fijar').onclick = (ev) => { ev.stopPropagation(); togglePin(n); };
+    div.onclick = () => { if(n._carpetaNombre) seleccionarCarpetaPorNombreYAbrir(n); else abrirEditor(n.id); };
+    cont.appendChild(div);
+  });
 }
-
-function togglePin(notaId){
-  const carpeta = carpetaPorId(carpetaActivaId);
-  const nota = carpeta.notas.find(n => n.id === notaId);
-  if(!nota) return;
-  nota.fijada = !nota.fijada;
-  guardarDatos();
-  renderNotas(document.getElementById('buscar-notas').value);
-}
-
-/* ============ Editor ============ */
-function nuevaNota(){
-  const carpeta = carpetaPorId(carpetaActivaId);
+function seleccionarCarpetaPorNombreYAbrir(notaConOrigen){
+  const carpeta = datos.carpetas.find(c => c.nombre === notaConOrigen._carpetaNombre && c.notas.some(x => x.id === notaConOrigen.id));
   if(!carpeta) return;
-  const nota = { id: idUnico(), titulo: '', contenido: '', actualizado: Date.now(), fijada:false, categoriaId:null };
-  carpeta.notas.push(nota);
-  notaActualId = nota.id;
-  guardarDatos();
-  document.getElementById('editor-titulo').value = '';
-  document.getElementById('editor-contenido').value = '';
-  actualizarBotonFijarEditor();
-  renderFilaCategoriasEditor();
+  carpetaActivaId = carpeta.id; categoriaFiltroId = null;
+  document.getElementById('carpeta-actual-nombre').textContent = carpeta.nombre;
+  renderCarpetas();
+  abrirEditor(notaConOrigen.id);
+}
+
+function togglePin(notaRef){
+  const carpeta = datos.carpetas.find(c => c.notas.some(n => n.id === notaRef.id));
+  if(!carpeta) return;
+  const nota = carpeta.notas.find(n => n.id === notaRef.id);
+  nota.fijada = !nota.fijada; guardarDatos(); renderNotas(document.getElementById('buscar-notas').value);
+}
+
+/* Editor */
+function nuevaNota(){
+  const carpeta = carpetaPorId(carpetaActivaId); if(!carpeta) return;
+  const ahora = Date.now();
+  const nota = { id: idUnico(), titulo: '', contenido: '', creado: ahora, actualizado: ahora, fijada:false, categoriaId:null };
+  carpeta.notas.push(nota); notaActualId = nota.id; guardarDatos();
+  document.getElementById('editor-titulo').value = ''; document.getElementById('editor-contenido').value = '';
+  actualizarBotonFijarEditor(); renderFilaCategoriasEditor(); actualizarContadorPalabras();
+  document.getElementById('indicador-guardado').textContent = 'Se guarda solo, como pétalo que cae ✿';
   document.getElementById('vista-editor').classList.add('abierta');
   setTimeout(() => document.getElementById('editor-titulo').focus(), 200);
 }
-
 function abrirEditor(notaId){
-  const carpeta = carpetaPorId(carpetaActivaId);
-  const nota = carpeta.notas.find(n => n.id === notaId);
-  if(!nota) return;
-  notaActualId = notaId;
-  document.getElementById('editor-titulo').value = nota.titulo;
-  document.getElementById('editor-contenido').value = nota.contenido;
-  actualizarBotonFijarEditor();
-  renderFilaCategoriasEditor();
+  const carpeta = carpetaPorId(carpetaActivaId); const nota = carpeta.notas.find(n => n.id === notaId);
+  if(!nota) return; notaActualId = notaId;
+  document.getElementById('editor-titulo').value = nota.titulo; document.getElementById('editor-contenido').value = nota.contenido;
+  actualizarBotonFijarEditor(); renderFilaCategoriasEditor(); actualizarContadorPalabras();
+  document.getElementById('indicador-guardado').textContent = 'Se guarda solo, como pétalo que cae ✿';
   document.getElementById('vista-editor').classList.add('abierta');
 }
-
 function actualizarBotonFijarEditor(){
-  const carpeta = carpetaPorId(carpetaActivaId);
-  const nota = carpeta.notas.find(n => n.id === notaActualId);
+  const carpeta = carpetaPorId(carpetaActivaId); const nota = carpeta.notas.find(n => n.id === notaActualId);
   document.getElementById('editor-fijar').classList.toggle('activo', !!(nota && nota.fijada));
 }
-
 function toggleFijarActual(){
-  if(!notaActualId) return;
-  const carpeta = carpetaPorId(carpetaActivaId);
-  const nota = carpeta.notas.find(n => n.id === notaActualId);
-  if(!nota) return;
-  nota.fijada = !nota.fijada;
-  guardarDatos();
-  actualizarBotonFijarEditor();
+  if(!notaActualId) return; const carpeta = carpetaPorId(carpetaActivaId); const nota = carpeta.notas.find(n => n.id === notaActualId);
+  if(!nota) return; nota.fijada = !nota.fijada; guardarDatos(); actualizarBotonFijarEditor();
 }
-
 function renderFilaCategoriasEditor(){
-  const cont = document.getElementById('fila-categorias-editor');
-  const carpeta = carpetaPorId(carpetaActivaId);
-  const nota = carpeta.notas.find(n => n.id === notaActualId);
-  if(!nota){ cont.innerHTML = ''; return; }
+  const cont = document.getElementById('fila-categorias-editor'); const carpeta = carpetaPorId(carpetaActivaId);
+  const nota = carpeta.notas.find(n => n.id === notaActualId); if(!nota){ cont.innerHTML = ''; return; }
   cont.innerHTML = '';
-  const chipNinguna = document.createElement('button');
-  chipNinguna.className = 'chip chip-todas' + (!nota.categoriaId ? ' activo' : '');
-  chipNinguna.textContent = 'Sin categoría';
-  chipNinguna.onclick = () => { nota.categoriaId = null; guardarNotaActual(); renderFilaCategoriasEditor(); };
+  const chipNinguna = document.createElement('button'); chipNinguna.className = 'chip chip-todas' + (!nota.categoriaId ? ' activo' : '');
+  chipNinguna.textContent = 'Sin categoría'; chipNinguna.onclick = () => { nota.categoriaId = null; guardarNotaActual(); renderFilaCategoriasEditor(); };
   cont.appendChild(chipNinguna);
   datos.categorias.forEach(c => {
-    const chip = document.createElement('button');
-    chip.className = 'chip' + (nota.categoriaId === c.id ? ' activo' : '');
-    chip.style.color = c.color;
-    chip.innerHTML = `<span class="punto" style="background:${c.color}"></span>${escapar(c.nombre)}`;
+    const chip = document.createElement('button'); chip.className = 'chip' + (nota.categoriaId === c.id ? ' activo' : '');
+    chip.style.color = c.color; chip.innerHTML = `<span class="punto" style="background:${c.color}"></span>${escapar(c.nombre)}`;
     chip.onclick = () => { nota.categoriaId = c.id; guardarNotaActual(); renderFilaCategoriasEditor(); };
     cont.appendChild(chip);
   });
 }
-
-function cerrarEditor(){
-  guardarNotaActual();
-  document.getElementById('vista-editor').classList.remove('abierta');
-  renderCarpetas();
-  renderNotas(document.getElementById('buscar-notas').value);
-}
-
+function cerrarEditor(){ guardarNotaActual(); document.getElementById('vista-editor').classList.remove('abierta'); renderCarpetas(); renderNotas(document.getElementById('buscar-notas').value); }
 function guardarNotaActual(){
-  if(!notaActualId) return;
+  if(!notaActualId) return; const carpeta = carpetaPorId(carpetaActivaId); const nota = carpeta.notas.find(n => n.id === notaActualId);
+  if(!nota) return; nota.titulo = document.getElementById('editor-titulo').value; nota.contenido = document.getElementById('editor-contenido').value;
+  nota.actualizado = Date.now();
+  const ok = guardarDatos();
+  document.getElementById('indicador-guardado').textContent = ok ? 'Guardado ✓' : 'No se pudo guardar ⚠️';
+}
+function borrarNotaActual(){
+  if(!notaActualId) return; if(!confirm('¿Mover esta página a la papelera? Podrás recuperarla durante ' + DIAS_PAPELERA + ' días.')) return;
   const carpeta = carpetaPorId(carpetaActivaId);
   const nota = carpeta.notas.find(n => n.id === notaActualId);
-  if(!nota) return;
-  nota.titulo = document.getElementById('editor-titulo').value;
-  nota.contenido = document.getElementById('editor-contenido').value;
-  nota.actualizado = Date.now();
-  guardarDatos();
+  carpeta.notas = carpeta.notas.filter(n => n.id !== notaActualId);
+  datos.papelera.notas.push({ nota, carpetaId: carpeta.id, carpetaNombre: carpeta.nombre, eliminadoEn: Date.now() });
+  guardarDatos(); notaActualId = null; document.getElementById('vista-editor').classList.remove('abierta');
+  renderCarpetas(); renderNotas(document.getElementById('buscar-notas').value);
 }
 
-function borrarNotaActual(){
+function duplicarNotaActual(){
   if(!notaActualId) return;
-  if(!confirm('¿Eliminar esta página?')) return;
-  const carpeta = carpetaPorId(carpetaActivaId);
-  carpeta.notas = carpeta.notas.filter(n => n.id !== notaActualId);
-  guardarDatos();
-  notaActualId = null;
-  document.getElementById('vista-editor').classList.remove('abierta');
-  renderCarpetas();
-  renderNotas(document.getElementById('buscar-notas').value);
+  const carpeta = carpetaPorId(carpetaActivaId); const original = carpeta.notas.find(n => n.id === notaActualId);
+  if(!original) return;
+  guardarNotaActual();
+  const ahora = Date.now();
+  const copia = {
+    id: idUnico(), titulo: (original.titulo || 'Sin título') + ' (copia)', contenido: original.contenido,
+    creado: ahora, actualizado: ahora, fijada:false, categoriaId: original.categoriaId
+  };
+  carpeta.notas.push(copia); notaActualId = copia.id; guardarDatos();
+  document.getElementById('editor-titulo').value = copia.titulo; document.getElementById('editor-contenido').value = copia.contenido;
+  actualizarBotonFijarEditor(); renderFilaCategoriasEditor(); actualizarContadorPalabras();
+  document.getElementById('indicador-guardado').textContent = 'Página duplicada ✿';
 }
 
 let temporizadorAutoguardado;
-document.getElementById('editor-titulo').addEventListener('input', () => {
+function programarAutoguardado(){
+  document.getElementById('indicador-guardado').textContent = 'Escribiendo...';
   clearTimeout(temporizadorAutoguardado);
   temporizadorAutoguardado = setTimeout(guardarNotaActual, 500);
-});
-document.getElementById('editor-contenido').addEventListener('input', () => {
-  clearTimeout(temporizadorAutoguardado);
-  temporizadorAutoguardado = setTimeout(guardarNotaActual, 500);
-});
+  actualizarContadorPalabras();
+}
+document.getElementById('editor-titulo').addEventListener('input', programarAutoguardado);
+document.getElementById('editor-contenido').addEventListener('input', programarAutoguardado);
+function actualizarContadorPalabras(){
+  const texto = document.getElementById('editor-contenido').value.trim();
+  const palabras = texto ? texto.split(/\s+/).length : 0;
+  document.getElementById('contador-palabras').textContent = palabras + (palabras === 1 ? ' palabra' : ' palabras');
+}
 
-/* ============ Categorías: administración ============ */
+/* Compartir nota */
+async function compartirNotaActual(){
+  const titulo = document.getElementById('editor-titulo').value || 'Sin título';
+  const contenido = document.getElementById('editor-contenido').value || '';
+  const texto = titulo + '\n\n' + contenido;
+  if(navigator.share){
+    try{ await navigator.share({ title: titulo, text: texto }); }
+    catch(e){}
+  } else if(navigator.clipboard){
+    try{ await navigator.clipboard.writeText(texto); alert('📋 Copiado. Ya puedes pegarlo donde quieras.'); }
+    catch(e){ alert('No se pudo copiar automáticamente. Selecciona el texto manualmente.'); }
+  } else {
+    alert('Tu navegador no permite compartir directamente. Copia el texto manualmente.');
+  }
+}
+
+/* Categorías administración */
 function renderOpcionesColorCategoria(){
-  const cont = document.getElementById('opciones-color-categoria');
-  cont.innerHTML = '';
+  const cont = document.getElementById('opciones-color-categoria'); cont.innerHTML = '';
   COLORES_CATEGORIA.forEach(c => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'punto-color' + (c.hex === colorNuevaCategoriaSeleccionado ? ' activo' : '');
-    b.style.background = c.hex;
-    b.title = c.nombre;
-    b.onclick = () => { colorNuevaCategoriaSeleccionado = c.hex; renderOpcionesColorCategoria(); };
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'punto-color' + (c.hex === colorNuevaCategoriaSeleccionado ? ' activo' : '');
+    b.style.background = c.hex; b.title = c.nombre; b.onclick = () => { colorNuevaCategoriaSeleccionado = c.hex; renderOpcionesColorCategoria(); };
     cont.appendChild(b);
   });
 }
-
 function crearCategoria(ev){
-  ev.preventDefault();
-  const input = document.getElementById('input-nueva-categoria');
-  const nombre = input.value.trim();
-  if(!nombre) return;
-  datos.categorias.push({ id: idUnico(), nombre, color: colorNuevaCategoriaSeleccionado });
-  input.value = '';
-  guardarDatos();
-  renderCategoriasAjustes();
-  renderFilaCategorias();
+  ev.preventDefault(); const input = document.getElementById('input-nueva-categoria'); const nombre = input.value.trim();
+  if(!nombre) return; datos.categorias.push({ id: idUnico(), nombre, color: colorNuevaCategoriaSeleccionado });
+  input.value = ''; guardarDatos(); renderCategoriasAjustes(); renderFilaCategorias();
 }
-
+function renombrarCategoria(id){
+  const cat = categoriaPorId(id); if(!cat) return;
+  const nuevo = prompt('Nuevo nombre para esta categoría:', cat.nombre);
+  if(nuevo === null) return;
+  const limpio = nuevo.trim().slice(0, 18);
+  if(!limpio) return;
+  cat.nombre = limpio; guardarDatos(); renderCategoriasAjustes(); renderFilaCategorias(); renderNotas(document.getElementById('buscar-notas').value);
+}
 function eliminarCategoria(id){
   if(!confirm('¿Eliminar esta categoría? Las páginas que la tengan se quedarán sin categoría.')) return;
   datos.categorias = datos.categorias.filter(c => c.id !== id);
   datos.carpetas.forEach(carp => carp.notas.forEach(n => { if(n.categoriaId === id) n.categoriaId = null; }));
   if(categoriaFiltroId === id) categoriaFiltroId = null;
-  guardarDatos();
-  renderCategoriasAjustes();
-  renderFilaCategorias();
-  renderNotas(document.getElementById('buscar-notas').value);
+  guardarDatos(); renderCategoriasAjustes(); renderFilaCategorias(); renderNotas(document.getElementById('buscar-notas').value);
 }
-
 function renderCategoriasAjustes(){
-  const cont = document.getElementById('lista-categorias-ajustes');
-  cont.innerHTML = '';
-  if(datos.categorias.length === 0){
-    cont.innerHTML = '<p class="ajuste-texto">Aún no tienes categorías. Crea la primera abajo 🌷</p>';
-    return;
-  }
+  const cont = document.getElementById('lista-categorias-ajustes'); cont.innerHTML = '';
+  if(datos.categorias.length === 0){ cont.innerHTML = '<p class="ajuste-texto">Aún no tienes categorías. Crea la primera abajo 🌷</p>'; return; }
   datos.categorias.forEach(c => {
-    const div = document.createElement('div');
-    div.className = 'fila-categoria-ajuste';
-    div.innerHTML = `<span class="punto" style="background:${c.color}"></span><span class="nombre-cat">${escapar(c.nombre)}</span><button title="Eliminar">✕</button>`;
-    div.querySelector('button').onclick = () => eliminarCategoria(c.id);
+    const div = document.createElement('div'); div.className = 'fila-categoria-ajuste';
+    div.innerHTML = `<span class="punto" style="background:${c.color}"></span><span class="nombre-cat">${escapar(c.nombre)}</span><button title="Renombrar" aria-label="Renombrar categoría">✎</button><button title="Eliminar" aria-label="Eliminar categoría">✕</button>`;
+    const [btnRenombrar, btnBorrar] = div.querySelectorAll('button');
+    btnRenombrar.onclick = () => renombrarCategoria(c.id);
+    btnBorrar.onclick = () => eliminarCategoria(c.id);
     cont.appendChild(div);
   });
 }
 
-/* ============ Ajustes / personalización ============ */
+/* Papelera */
+function purgarPapeleraVieja(){
+  const limite = Date.now() - DIAS_PAPELERA * 24 * 60 * 60 * 1000;
+  const antesCarpetas = datos.papelera.carpetas.length, antesNotas = datos.papelera.notas.length;
+  datos.papelera.carpetas = datos.papelera.carpetas.filter(item => item.eliminadoEn > limite);
+  datos.papelera.notas = datos.papelera.notas.filter(item => item.eliminadoEn > limite);
+  if(datos.papelera.carpetas.length !== antesCarpetas || datos.papelera.notas.length !== antesNotas) guardarDatos();
+}
+function abrirModalPapelera(){
+  purgarPapeleraVieja();
+  const cont = document.getElementById('contenedor-papelera'); cont.innerHTML = '';
+  const totalItems = datos.papelera.carpetas.length + datos.papelera.notas.length;
+  if(totalItems === 0){ cont.innerHTML = '<p style="font-size:13px; opacity:0.7; margin-top:10px;">La papelera está vacía 🌸</p>'; }
+
+  datos.papelera.carpetas.forEach((item, idx) => {
+    const div = document.createElement('div'); div.className = 'item-papelera';
+    div.innerHTML = `
+      <div class="fila-papelera">
+        <div>
+          <div class="titulo-papelera">🌷 ${escapar(item.carpeta.nombre)} <span style="font-weight:400; opacity:0.6;">(carpeta, ${item.carpeta.notas.length} página(s))</span></div>
+          <div class="meta-papelera">Eliminada el ${formatearFecha(item.eliminadoEn)}</div>
+        </div>
+        <div class="acciones-papelera">
+          <button class="btn-restaurar">Restaurar</button>
+          <button class="btn-eliminar-def">Borrar ya</button>
+        </div>
+      </div>`;
+    div.querySelector('.btn-restaurar').onclick = () => restaurarCarpeta(idx);
+    div.querySelector('.btn-eliminar-def').onclick = () => {
+      if(confirm('Esto elimina la carpeta y sus páginas para siempre. ¿Continuar?')){
+        datos.papelera.carpetas.splice(idx, 1); guardarDatos(); abrirModalPapelera();
+      }
+    };
+    cont.appendChild(div);
+  });
+
+  datos.papelera.notas.forEach((item, idx) => {
+    const div = document.createElement('div'); div.className = 'item-papelera';
+    div.innerHTML = `
+      <div class="fila-papelera">
+        <div>
+          <div class="titulo-papelera">${escapar(item.nota.titulo || 'Sin título')}</div>
+          <div class="meta-papelera">De "${escapar(item.carpetaNombre)}" · eliminada el ${formatearFecha(item.eliminadoEn)}</div>
+        </div>
+        <div class="acciones-papelera">
+          <button class="btn-restaurar">Restaurar</button>
+          <button class="btn-eliminar-def">Borrar ya</button>
+        </div>
+      </div>`;
+    div.querySelector('.btn-restaurar').onclick = () => restaurarNota(idx);
+    div.querySelector('.btn-eliminar-def').onclick = () => {
+      if(confirm('Esto elimina la página para siempre. ¿Continuar?')){
+        datos.papelera.notas.splice(idx, 1); guardarDatos(); abrirModalPapelera();
+      }
+    };
+    cont.appendChild(div);
+  });
+
+  document.getElementById('modal-papelera').classList.add('abierto');
+}
+function restaurarCarpeta(idx){
+  const item = datos.papelera.carpetas[idx]; if(!item) return;
+  datos.carpetas.push(item.carpeta);
+  datos.papelera.carpetas.splice(idx, 1);
+  guardarDatos(); renderCarpetas(); renderNotas(); abrirModalPapelera();
+}
+function restaurarNota(idx){
+  const item = datos.papelera.notas[idx]; if(!item) return;
+  let destino = carpetaPorId(item.carpetaId);
+  if(!destino){ destino = datos.carpetas[0]; }
+  if(!destino){ alert('No hay ninguna carpeta donde restaurar esta página. Crea una carpeta primero.'); return; }
+  destino.notas.push(item.nota);
+  datos.papelera.notas.splice(idx, 1);
+  guardarDatos(); renderCarpetas(); renderNotas(document.getElementById('buscar-notas').value); abrirModalPapelera();
+}
+function cerrarModalPapelera(){ document.getElementById('modal-papelera').classList.remove('abierto'); }
+
+/* Ajustes */
 function abrirAjustes(){
-  document.getElementById('panel-ajustes').classList.add('abierto');
-  document.getElementById('fondo-oscuro').classList.add('visible');
-  panelAbierto = 'ajustes';
-  actualizarUIAjustes();
-  renderCategoriasAjustes();
-  renderOpcionesColorCategoria();
+  document.getElementById('panel-ajustes').classList.add('abierto'); document.getElementById('fondo-oscuro').classList.add('visible');
+  panelAbierto = 'ajustes'; actualizarUIAjustes(); renderCategoriasAjustes(); renderOpcionesColorCategoria(); actualizarTextoUltimoRespaldo();
+  document.getElementById('btn-config-pin').textContent = datos.ajustes.pinHash ? '🔒 Quitar código' : '🔒 Configurar código';
 }
-function cerrarAjustes(){
-  document.getElementById('panel-ajustes').classList.remove('abierto');
-  document.getElementById('fondo-oscuro').classList.remove('visible');
-  if(panelAbierto === 'ajustes') panelAbierto = null;
-}
+function cerrarAjustes(){ document.getElementById('panel-ajustes').classList.remove('abierto'); document.getElementById('fondo-oscuro').classList.remove('visible'); if(panelAbierto === 'ajustes') panelAbierto = null; }
 function actualizarUIAjustes(){
-  document.querySelectorAll('.swatch-tema').forEach(b => {
-    b.classList.toggle('activo', b.dataset.paleta === datos.ajustes.paleta);
-  });
-  document.querySelectorAll('.boton-modo').forEach(b => {
-    b.classList.toggle('activo', b.dataset.modo === datos.ajustes.modo);
-  });
-  document.querySelectorAll('.boton-tam').forEach(b => {
-    b.classList.toggle('activo', b.dataset.tam === datos.ajustes.tamano);
-  });
+  document.querySelectorAll('.swatch-tema').forEach(b => { b.classList.toggle('activo', b.dataset.paleta === datos.ajustes.paleta); });
+  const btnCustom = document.getElementById('btn-custom-color');
+  if(datos.ajustes.paleta === 'custom' && datos.ajustes.colorCustom){ btnCustom.style.borderColor = '#fff'; btnCustom.style.boxShadow = '0 0 0 3px rgba(255,255,255,0.35)'; }
+  else { btnCustom.style.borderColor = 'rgba(255,255,255,0.6)'; btnCustom.style.boxShadow = 'none'; }
+  document.querySelectorAll('.boton-modo').forEach(b => { b.classList.toggle('activo', b.dataset.modo === datos.ajustes.modo); });
+  document.querySelectorAll('.boton-tam').forEach(b => { b.classList.toggle('activo', b.dataset.tam === datos.ajustes.tamano); });
   document.getElementById('chk-animacion').checked = datos.ajustes.animacion;
 }
-function cambiarPaleta(nombre){
-  datos.ajustes.paleta = nombre;
-  document.body.setAttribute('data-paleta', nombre);
-  guardarDatos();
-  actualizarUIAjustes();
+function cambiarPaleta(nombre){ datos.ajustes.paleta = nombre; document.body.removeAttribute('style'); document.body.setAttribute('data-paleta', nombre); guardarDatos(); actualizarUIAjustes(); }
+function aplicarColorPersonalizado(hexColor){
+  datos.ajustes.paleta = 'custom'; datos.ajustes.colorCustom = hexColor; document.body.setAttribute('data-paleta', 'custom');
+  document.body.style.background = `linear-gradient(160deg, ${hexColor} 0%, #3a2650 100%)`; document.getElementById('btn-custom-color').style.background = hexColor;
+  guardarDatos(); actualizarUIAjustes();
 }
-function cambiarModo(nombre){
-  datos.ajustes.modo = nombre;
-  document.body.setAttribute('data-modo', nombre);
-  guardarDatos();
-  actualizarUIAjustes();
-}
-function cambiarTamano(nombre){
-  datos.ajustes.tamano = nombre;
-  document.body.setAttribute('data-tam', nombre);
-  guardarDatos();
-  actualizarUIAjustes();
-}
-function toggleAnimacion(activo){
-  datos.ajustes.animacion = activo;
-  guardarDatos();
-  if(activo) iniciarAnimacionFlores(); else detenerAnimacionFlores();
-}
+function cambiarModo(nombre){ datos.ajustes.modo = nombre; document.body.setAttribute('data-modo', nombre); guardarDatos(); actualizarUIAjustes(); }
+function cambiarTamano(nombre){ datos.ajustes.tamano = nombre; document.body.setAttribute('data-tam', nombre); guardarDatos(); actualizarUIAjustes(); }
+function toggleAnimacion(activo){ datos.ajustes.animacion = activo; guardarDatos(); if(activo) iniciarAnimacionFlores(); else detenerAnimacionFlores(); }
 
-/* ============ Respaldo ============ */
+/* Respaldo */
 function exportarRespaldo(){
-  const paquete = { carpetas: datos.carpetas, categorias: datos.categorias, exportado: new Date().toISOString() };
+  const paquete = { carpetas: datos.carpetas, categorias: datos.categorias, papelera: datos.papelera, exportado: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(paquete, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const fecha = new Date().toISOString().slice(0,10);
-  a.href = url;
-  a.download = `respaldo-notas-${fecha}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); const fecha = new Date().toISOString().slice(0,10);
+  a.href = url; a.download = `respaldo-notas-${fecha}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  datos.ajustes.ultimoRespaldo = Date.now(); guardarDatos();
+  actualizarTextoUltimoRespaldo(); revisarBannerRespaldo();
 }
 function importarRespaldo(ev){
-  const archivo = ev.target.files[0];
-  if(!archivo) return;
+  const archivo = ev.target.files[0]; if(!archivo) return;
   const lector = new FileReader();
   lector.onload = () => {
     try{
       const paquete = JSON.parse(lector.result);
       if(!paquete || !Array.isArray(paquete.carpetas)) throw new Error('Formato inválido');
       if(!confirm('Esto reemplazará tus páginas actuales por las del respaldo. ¿Continuar?')) return;
-      datos.carpetas = paquete.carpetas;
-      if(Array.isArray(paquete.categorias)) datos.categorias = paquete.categorias;
-      carpetaActivaId = datos.carpetas[0] ? datos.carpetas[0].id : null;
-      categoriaFiltroId = null;
-      guardarDatos();
+      datos.carpetas = paquete.carpetas; if(Array.isArray(paquete.categorias)) datos.categorias = paquete.categorias;
+      datos.papelera = paquete.papelera && Array.isArray(paquete.papelera.notas) ? paquete.papelera : { carpetas: [], notas: [] };
+      carpetaActivaId = datos.carpetas[0] ? datos.carpetas[0].id : null; categoriaFiltroId = null; guardarDatos();
       document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(carpetaActivaId).nombre;
-      renderCarpetas();
-      renderFilaCategorias();
-      renderNotas();
-      cerrarAjustes();
-      alert('Respaldo restaurado 🌷');
-    }catch(e){
-      alert('No se pudo leer ese archivo de respaldo.');
-    }
+      renderCarpetas(); renderFilaCategorias(); renderNotas(); cerrarAjustes(); alert('Respaldo restaurado 🌷');
+    }catch(e){ alert('No se pudo leer ese archivo de respaldo.'); }
   };
-  lector.readAsText(archivo);
-  ev.target.value = '';
+  lector.onerror = () => alert('No se pudo leer el archivo. Inténtalo de nuevo.');
+  lector.readAsText(archivo); ev.target.value = '';
 }
+function actualizarTextoUltimoRespaldo(){
+  const el = document.getElementById('texto-ultimo-respaldo');
+  if(!datos.ajustes.ultimoRespaldo){ el.textContent = 'Aún no has hecho ningún respaldo. Guarda una copia en tu teléfono o computadora para nunca perder lo que escribas.'; return; }
+  const dias = Math.floor((Date.now() - datos.ajustes.ultimoRespaldo) / (24*60*60*1000));
+  el.textContent = dias === 0 ? 'Hiciste un respaldo hoy 🌸' : `Tu último respaldo fue hace ${dias} día(s).`;
+}
+let bannerRespaldoOcultoEnEstaSesion = false;
+function revisarBannerRespaldo(){
+  const banner = document.getElementById('banner-respaldo');
+  if(bannerRespaldoOcultoEnEstaSesion){ banner.classList.remove('visible'); return; }
+  const totalNotas = datos.carpetas.reduce((acc, c) => acc + c.notas.length, 0);
+  if(totalNotas === 0){ banner.classList.remove('visible'); return; }
+  const ultimo = datos.ajustes.ultimoRespaldo;
+  const diasSinRespaldo = ultimo ? Math.floor((Date.now() - ultimo) / (24*60*60*1000)) : Infinity;
+  if(diasSinRespaldo >= 10){
+    document.getElementById('texto-banner-respaldo').textContent = ultimo
+      ? `Hace ${diasSinRespaldo} días que no respaldas tus páginas. Descárgalo para no perder nada.`
+      : 'Nunca has hecho un respaldo de tus páginas. Descárgalo para no perder nada si cambias de teléfono.';
+    banner.classList.add('visible');
+  } else {
+    banner.classList.remove('visible');
+  }
+}
+function ocultarBannerRespaldo(){ bannerRespaldoOcultoEnEstaSesion = true; document.getElementById('banner-respaldo').classList.remove('visible'); }
 
-/* ============ Flores cayendo ============ */
-const FLORES = ['🌷','🌷','⭐','⭐','💮','🌸','🌸'];
-let intervaloFlores = null;
+/* Flores, estrellas y monitos cayendo — sus favoritos */
+// 🌷 tulipanes · 🪷 lirios · 💮 nubecitas blancas · 🌸 rosas rosadas · ⭐🌟✨ estrellas · 🐒 monitos (un poco más raros, como sorpresa)
+const FLORES = ['🌷','🌷','🌷','🪷','🪷','💮','💮','🌸','🌸','⭐','⭐','🌟','✨','🐒'];
+let intervaloFlores = null; const MAX_PETALOS = 16;
 function crearPetalo(){
-  const cielo = document.getElementById('cielo');
-  const span = document.createElement('span');
-  span.className = 'petalo';
-  span.textContent = FLORES[Math.floor(Math.random()*FLORES.length)];
-  const izquierda = Math.random()*100;
-  const tam = 16 + Math.random()*22;
-  const duracion = 9 + Math.random()*10;
-  const duracionBalanceo = 2 + Math.random()*2;
-  span.style.left = izquierda + 'vw';
-  span.style.fontSize = tam + 'px';
-  span.style.opacity = 0.55 + Math.random()*0.4;
-  span.style.animationDuration = duracion + 's, ' + duracionBalanceo + 's';
-  cielo.appendChild(span);
-  setTimeout(() => span.remove(), duracion*1000 + 200);
+  const cielo = document.getElementById('cielo'); if(cielo.childElementCount >= MAX_PETALOS) return;
+  const emoji = FLORES[Math.floor(Math.random()*FLORES.length)];
+  const span = document.createElement('span'); span.className = 'petalo'; span.textContent = emoji;
+  if(emoji === '🐒') span.classList.add('monito');
+  const izquierda = Math.random()*100; const tam = 16 + Math.random()*20; const duracion = 8 + Math.random()*8; const duracionBalanceo = 2 + Math.random()*2;
+  span.style.left = izquierda + 'vw'; span.style.fontSize = tam + 'px'; span.style.opacity = 0.55 + Math.random()*0.4;
+  span.style.animationDuration = duracion + 's, ' + duracionBalanceo + 's'; cielo.appendChild(span); setTimeout(() => span.remove(), duracion*1000);
 }
-function iniciarAnimacionFlores(){
-  if(intervaloFlores) return;
-  intervaloFlores = setInterval(crearPetalo, 450);
-  for(let i=0;i<12;i++) setTimeout(crearPetalo, i*200);
+function iniciarAnimacionFlores(){ if(intervaloFlores) return; intervaloFlores = setInterval(crearPetalo, 600); for(let i=0;i<6;i++) setTimeout(crearPetalo, i*300); }
+function detenerAnimacionFlores(){ clearInterval(intervaloFlores); intervaloFlores = null; document.getElementById('cielo').innerHTML = ''; }
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden){ detenerAnimacionFlores(); }
+  else if(datos.ajustes.animacion){ iniciarAnimacionFlores(); }
+});
+
+/* Cartas Programadas */
+const CARTAS_PROGRAMADAS = [
+  { id: 'c1', titulo: '💞 Para tu CCM', fechaDesbloqueo: '2026-08-16', contenido: 'Hola mi vida, Si estás leyendo esto, hoy es un día muy especial. Ve y conoce a mucha gente, estudia mucho que tu eres una pro, una ganadora. Eres la más pro de todos los presente ahi, y nunca dudes de lo que eres capaz.' },
+  { id: 'c2', titulo: '🌟 Para cuando estés cansada', fechaDesbloqueo: '2026-09-01', contenido: 'Sé que hay días en los que el cuerpo pesa más. Si hoy es uno de esos días, respira nena. No tienes que resolverlo todo de una vez. Está bien parar, descansar y cuidarte primero.\n\nEres capaz de mucho más de lo que crees, y no pasa nada si hoy avanzas más despacio. Yo sigo aquí, orgulloso de ti, admirando lo valiente que eres incluso en tus días cansados.\n\nDescansa, mi amor. Mañana sera un dia mejor.' },
+];
+
+function abrirModalCartas(){
+  const cont = document.getElementById('contenedor-cartas'); cont.innerHTML = '';
+  const hoy = new Date().toISOString().slice(0, 10);
+  CARTAS_PROGRAMADAS.forEach(carta => {
+    const disponible = hoy >= carta.fechaDesbloqueo;
+    const div = document.createElement('div');
+    div.className = `item-carta ${disponible ? '' : 'bloqueada'}`;
+    div.innerHTML = `
+      <div>${disponible ? '✨' : '🔒'} <strong>${escapar(carta.titulo)}</strong></div>
+      <small style="font-weight:normal; opacity:0.8;">${disponible ? 'Disponible para leer' : `Se abre el: ${carta.fechaDesbloqueo}`}</small>
+    `;
+    div.onclick = () => {
+      if(disponible){
+        cerrarModalCartas();
+        document.getElementById('editor-titulo').value = carta.titulo;
+        document.getElementById('editor-contenido').value = carta.contenido;
+        notaActualId = null;
+        actualizarContadorPalabras();
+        document.getElementById('vista-editor').classList.add('abierta');
+      } else { alert(`🔒 Esta carta se desbloqueará el ${carta.fechaDesbloqueo}.`); }
+    };
+    cont.appendChild(div);
+  });
+  document.getElementById('modal-cartas').classList.add('abierto');
 }
-function detenerAnimacionFlores(){
-  clearInterval(intervaloFlores);
-  intervaloFlores = null;
-  document.getElementById('cielo').innerHTML = '';
+function cerrarModalCartas(){ document.getElementById('modal-cartas').classList.remove('abierto'); }
+
+/* Modal Bienvenida */
+function abrirModalBienvenida(){ document.getElementById('modal-bienvenida').classList.add('abierto'); }
+function cerrarModalBienvenida(){
+  document.getElementById('modal-bienvenida').classList.remove('abierto');
+  datos.ajustes.tourVisto = true; guardarDatos();
 }
 
-/* ============ Inicio ============ */
-document.body.setAttribute('data-paleta', datos.ajustes.paleta);
+/* Modal "Para ti" */
+function abrirModalRecordatorio(){ document.getElementById('modal-recordatorio').classList.add('abierto'); }
+function cerrarModalRecordatorio(){ document.getElementById('modal-recordatorio').classList.remove('abierto'); }
+
+/* Plantillas Rápidas */
+function abrirModalPlantillas(){ document.getElementById('modal-plantillas').classList.add('abierto'); }
+function cerrarModalPlantillas(){ document.getElementById('modal-plantillas').classList.remove('abierto'); }
+function insertarPlantilla(tipo){
+  const textarea = document.getElementById('editor-contenido'); let plantilla = '';
+  if(tipo === 'estudio'){ plantilla = `📖 ESTUDIO DE ESCRITURAS\nFecha: \nPasaje: \n\n💡 Lo que aprendí hoy:\n- \n\n🙏 Cómo aplicarlo en mi vida:\n- `; }
+  else if(tipo === 'diario'){ plantilla = `📝 DIARIO DEL DÍA\nFecha: \n\n🌸 3 Cosas por las que estoy agradecida hoy:\n1. \n2. \n3. \n\n✨ Momentos o milagros del día:\n- `; }
+  else if(tipo === 'personas'){ plantilla = `👥 REGISTRO DE ENSEÑANZA / CONTACTO\nNombre: \nDirección/Contacto: \n\n📌 Lección / Tema visto:\n- \n\n🙏 Peticiones de oración o seguimiento:\n- `; }
+  textarea.value = textarea.value ? textarea.value + '\n\n' + plantilla : plantilla;
+  guardarNotaActual(); actualizarContadorPalabras(); cerrarModalPlantillas();
+}
+
+/* Inicio */
+purgarPapeleraVieja();
+if(datos.ajustes.paleta === 'custom' && datos.ajustes.colorCustom){
+  document.body.style.background = `linear-gradient(160deg, ${datos.ajustes.colorCustom} 0%, #3a2650 100%)`;
+  document.getElementById('btn-custom-color').style.background = datos.ajustes.colorCustom;
+} else { document.body.setAttribute('data-paleta', datos.ajustes.paleta); }
 document.body.setAttribute('data-modo', datos.ajustes.modo);
 document.body.setAttribute('data-tam', datos.ajustes.tamano);
 document.getElementById('carpeta-actual-nombre').textContent = carpetaPorId(carpetaActivaId).nombre;
-renderCarpetas();
-renderFilaCategorias();
-renderNotas();
+renderCarpetas(); renderFilaCategorias(); renderNotas();
 if(datos.ajustes.animacion) iniciarAnimacionFlores();
+revisarBannerRespaldo();
+revisarBloqueo();
+if(!datos.ajustes.tourVisto && !bloqueado){ setTimeout(abrirModalBienvenida, 500); }
 </script>
 </body>
 </html>
